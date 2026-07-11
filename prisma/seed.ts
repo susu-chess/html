@@ -109,8 +109,10 @@ async function main() {
     update: {},
     create: {
       name: "智能擦窗机",
+      nameEn: "Window Cleaners",
       slug: "window-cleaner",
       description: "各种型号的智能擦窗机产品",
+      descriptionEn: "Various models of intelligent window cleaner products",
       type: "PRODUCT",
       sort: 1,
     },
@@ -121,8 +123,10 @@ async function main() {
     update: {},
     create: {
       name: "除草机",
+      nameEn: "Lawn Mowers",
       slug: "lawn-mower",
       description: "各种型号的除草机产品",
+      descriptionEn: "Various models of lawn mower products",
       type: "PRODUCT",
       sort: 2,
     },
@@ -133,6 +137,7 @@ async function main() {
     update: {},
     create: {
       name: "产品说明书",
+      nameEn: "Product Manuals",
       slug: "manuals",
       type: "DOWNLOAD",
       sort: 1,
@@ -144,6 +149,7 @@ async function main() {
     update: {},
     create: {
       name: "软件驱动",
+      nameEn: "Software Drivers",
       slug: "software",
       type: "DOWNLOAD",
       sort: 2,
@@ -155,6 +161,7 @@ async function main() {
     update: {},
     create: {
       name: "公司新闻",
+      nameEn: "Company News",
       slug: "company-news",
       type: "NEWS",
       sort: 1,
@@ -166,6 +173,7 @@ async function main() {
     update: {},
     create: {
       name: "产品动态",
+      nameEn: "Product Updates",
       slug: "product-news",
       type: "NEWS",
       sort: 2,
@@ -177,6 +185,7 @@ async function main() {
     update: {},
     create: {
       name: "行业资讯",
+      nameEn: "Industry News",
       slug: "industry-news",
       type: "NEWS",
       sort: 3,
@@ -190,11 +199,17 @@ async function main() {
     {
       slug: "window-cleaner-pro-2000",
       name: "智能擦窗机 Pro 2000",
+      nameEn: "Window Cleaner Pro 2000",
       description: "旗舰级智能擦窗机，搭载AI路径规划，适用于各种玻璃表面",
+      descriptionEn: "Flagship intelligent window cleaner with AI path planning, suitable for all glass surfaces",
       content: `<h2>智能擦窗机 Pro 2000</h2>
 <p>Pro 2000 是我们的旗舰产品，采用最新的AI智能路径规划算法，能自动识别窗户边缘和障碍物，实现高效、全面的清洁覆盖。</p>
 <h3>核心优势</h3>
 <ul><li>AI智能路径规划，清洁效率提升50%</li><li>超强吸力可达3800Pa，轻松吸附各种玻璃表面</li><li>超薄机身仅7.2cm，适用于各种窗框</li><li>APP远程控制，实时查看清洁进度</li><li>自动回充，持久续航</li></ul>`,
+      contentEn: `<h2>Window Cleaner Pro 2000</h2>
+<p>The Pro 2000 is our flagship product, featuring the latest AI smart path planning algorithm that automatically detects window edges and obstacles for efficient, comprehensive cleaning coverage.</p>
+<h3>Key Advantages</h3>
+<ul><li>AI path planning, 50% faster cleaning efficiency</li><li>3800Pa super suction, easily adheres to all glass surfaces</li><li>Ultra-thin 7.2cm body fits all window frames</li><li>APP remote control with real-time cleaning progress</li><li>Auto-recharge for extended runtime</li></ul>`,
       type: "WINDOW_CLEANER",
       categoryId: cleanerCat.id,
       model: "PRO-2000",
@@ -210,12 +225,28 @@ async function main() {
         { key: "充电时间", value: "2小时" },
         { key: "机身厚度", value: "7.2cm" },
       ]),
+      specsEn: JSON.stringify([
+        { key: "Model", value: "PRO-2000" },
+        { key: "Power", value: "100W" },
+        { key: "Cleaning Area", value: "200m²" },
+        { key: "Battery", value: "5000mAh" },
+        { key: "Weight", value: "2.5kg" },
+        { key: "Noise Level", value: "< 55dB" },
+        { key: "Charging Time", value: "2 hours" },
+        { key: "Body Thickness", value: "7.2cm" },
+      ]),
       features: JSON.stringify([
         "AI智能路径规划", "3800Pa超强吸力", "超薄机身7.2cm",
         "APP远程控制", "自动回充", "语音提示",
         "防跌落保护", "边缘自动转向",
       ]),
+      featuresEn: JSON.stringify([
+        "AI Path Planning", "3800Pa Super Suction", "Ultra-Thin 7.2cm Body",
+        "APP Remote Control", "Auto Recharge", "Voice Prompts",
+        "Anti-Fall Protection", "Edge Auto-Steering",
+      ]),
       scenarios: JSON.stringify(["家庭住宅", "办公楼宇", "商场酒店", "医院学校", "工厂车间", "别墅公寓"]),
+      scenariosEn: JSON.stringify(["Residential Homes", "Office Buildings", "Shopping Malls & Hotels", "Hospitals & Schools", "Factories & Workshops", "Villas & Apartments"]),
       isRecommended: true,
       isHot: true,
       sort: 1,
@@ -223,7 +254,9 @@ async function main() {
     {
       slug: "window-cleaner-lite-1000",
       name: "智能擦窗机 Lite 1000",
+      nameEn: "Window Cleaner Lite 1000",
       description: "经济实惠的入门款擦窗机，小巧轻便，适合日常家庭使用",
+      descriptionEn: "Affordable entry-level window cleaner, compact and lightweight for daily home use",
       content: `<h2>智能擦窗机 Lite 1000</h2><p>经济实惠的入门款，小巧轻便，简单易用。</p>`,
       type: "WINDOW_CLEANER",
       categoryId: cleanerCat.id,
@@ -245,7 +278,9 @@ async function main() {
     {
       slug: "window-cleaner-max-3000",
       name: "智能擦窗机 Max 3000",
+      nameEn: "Window Cleaner Max 3000",
       description: "工业级大功率擦窗机，适合大型商业场所使用",
+      descriptionEn: "Industrial-grade high-power window cleaner for large commercial spaces",
       content: `<h2>智能擦窗机 Max 3000</h2><p>工业级大功率，满足商业场所高强度清洁需求。</p>`,
       type: "WINDOW_CLEANER",
       categoryId: cleanerCat.id,
@@ -267,7 +302,9 @@ async function main() {
     {
       slug: "lawn-mower-smart-cut-x1",
       name: "智能除草机 SmartCut X1",
+      nameEn: "SmartCut X1 Lawn Mower",
       description: "全自动智能除草机器人，GPS导航，自动回充",
+      descriptionEn: "Fully automatic intelligent lawn mower robot with GPS navigation and auto-recharge",
       content: `<h2>智能除草机 SmartCut X1</h2><p>旗舰除草机器人，GPS精准导航，自动规划最佳除草路径。</p>`,
       type: "LAWN_MOWER",
       categoryId: mowerCat.id,
@@ -290,7 +327,9 @@ async function main() {
     {
       slug: "lawn-mower-green-keeper-g2",
       name: "除草机 GreenKeeper G2",
+      nameEn: "GreenKeeper G2 Lawn Mower",
       description: "静音除草机器人，适合安静社区环境",
+      descriptionEn: "Ultra-quiet lawn mower robot, perfect for quiet residential communities",
       content: `<h2>除草机 GreenKeeper G2</h2><p>超静音设计，不扰邻居，智能避障。</p>`,
       type: "LAWN_MOWER",
       categoryId: mowerCat.id,
@@ -311,7 +350,9 @@ async function main() {
     {
       slug: "lawn-mower-pro-landscape-p3",
       name: "除草机 ProLandscape P3",
+      nameEn: "ProLandscape P3 Lawn Mower",
       description: "专业级除草设备，适合大面积草坪和商业园林",
+      descriptionEn: "Professional-grade lawn mower for large areas and commercial landscaping",
       content: `<h2>除草机 ProLandscape P3</h2><p>专业级设备，应对大面积草坪，全天候工作。</p>`,
       type: "LAWN_MOWER",
       categoryId: mowerCat.id,
@@ -345,7 +386,9 @@ async function main() {
   const downloads = [
     {
       name: "智能擦窗机 Pro 2000 产品说明书",
+      nameEn: "Window Cleaner Pro 2000 User Manual",
       description: "详细的产品使用说明和维护指南",
+      descriptionEn: "Detailed product usage instructions and maintenance guide",
       fileUrl: "/uploads/manuals/pro-2000-manual.pdf",
       fileType: "PDF",
       fileSize: 2621440,
@@ -356,7 +399,9 @@ async function main() {
     },
     {
       name: "除草机 SmartCut X1 使用指南",
+      nameEn: "SmartCut X1 Lawn Mower User Guide",
       description: "SmartCut X1 完整使用指南",
+      descriptionEn: "Complete user guide for SmartCut X1",
       fileUrl: "/uploads/manuals/smartcut-x1-guide.pdf",
       fileType: "PDF",
       fileSize: 3250586,
@@ -367,7 +412,9 @@ async function main() {
     },
     {
       name: "产品选型手册 2024",
+      nameEn: "Product Selection Guide 2024",
       description: "全系列产品对比和选型指南",
+      descriptionEn: "Complete product comparison and selection guide",
       fileUrl: "/uploads/manuals/product-catalog-2024.docx",
       fileType: "DOCX",
       fileSize: 1887437,
@@ -376,7 +423,9 @@ async function main() {
     },
     {
       name: "智能擦窗机驱动和软件包",
+      nameEn: "Window Cleaner Driver & Software Package",
       description: "包含APP和固件更新",
+      descriptionEn: "Includes app and firmware updates",
       fileUrl: "/uploads/software/cleaner-software-suite.zip",
       fileType: "ZIP",
       fileSize: 47185920,
@@ -396,7 +445,9 @@ async function main() {
     data: [
       {
         title: "智能擦窗机 Pro 2000 全新上市",
+        titleEn: "Window Cleaner Pro 2000 Now Available",
         description: "AI智能清洁，让窗户永远明亮如新",
+        descriptionEn: "AI-powered intelligent cleaning for crystal clear windows",
         imageUrl: "/uploads/banners/home-banner-1.jpg",
         linkUrl: "/products/window-cleaner-pro-2000",
         position: "HOME",
@@ -404,7 +455,9 @@ async function main() {
       },
       {
         title: "除草机 SmartCut X1",
+        titleEn: "SmartCut X1 Lawn Mower",
         description: "智能除草，解放您的双手",
+        descriptionEn: "Smart lawn mowing - free your hands",
         imageUrl: "/uploads/banners/home-banner-2.jpg",
         linkUrl: "/products/lawn-mower-smart-cut-x1",
         position: "HOME",
@@ -412,7 +465,9 @@ async function main() {
       },
       {
         title: "产品中心",
+        titleEn: "Product Center",
         description: "探索全系列智能产品",
+        descriptionEn: "Explore our full range of smart products",
         imageUrl: "/uploads/banners/products-banner.jpg",
         linkUrl: "/products",
         position: "PRODUCTS",
@@ -432,8 +487,10 @@ async function main() {
   const newsItems = [
     {
       title: "智能擦窗机 Pro 2000 新品发布，开启智能清洁新时代",
+      titleEn: "Window Cleaner Pro 2000 Launch - A New Era of Smart Cleaning",
       slug: "window-cleaner-pro-2000-launch",
       summary: "全新一代智能擦窗机 Pro 2000 正式发布，搭载AI路径规划技术，清洁效率大幅提升。",
+      summaryEn: "The new generation Window Cleaner Pro 2000 is officially launched, featuring AI path planning technology for significantly improved cleaning efficiency.",
       content: `<h2>智能擦窗机 Pro 2000 新品发布</h2><p>我们很高兴地宣布，全新一代智能擦窗机 Pro 2000 正式发布。该产品搭载了先进的AI路径规划技术，能够智能识别窗户边缘和障碍物，实现高效全面的清洁覆盖。Pro 2000 的清洁效率相比上一代产品提升了50%，电池续航时间延长至2小时，可以持续清洁更大面积。</p>`,
       categoryId: productNewsCatId,
       status: "PUBLISHED",
@@ -442,8 +499,10 @@ async function main() {
     },
     {
       title: "公司荣获「国家高新技术企业」认定",
+      titleEn: "Company Recognized as National High-Tech Enterprise",
       slug: "national-high-tech-certification",
       summary: "经科技部认定，我公司获得国家高新技术企业称号。",
+      summaryEn: "Our company has been officially recognized as a National High-Tech Enterprise by the Ministry of Science and Technology.",
       content: `<h2>荣获国家高新技术企业认定</h2><p>经国家科技部审核批准，我公司正式获得国家高新技术企业认定。这是对公司多年来坚持技术创新、持续研发投入的充分肯定。</p>`,
       categoryId: companyNewsCatId,
       status: "PUBLISHED",
@@ -452,8 +511,10 @@ async function main() {
     },
     {
       title: "除草机 SmartCut X1 获得 CE 认证，正式出口欧洲市场",
+      titleEn: "SmartCut X1 Receives CE Certification for European Market Entry",
       slug: "smartcut-x1-ce-certification",
       summary: "SmartCut X1 通过欧盟CE认证，产品质量获国际认可。",
+      summaryEn: "SmartCut X1 has passed EU CE certification, gaining international recognition for product quality.",
       content: `<h2>SmartCut X1 获CE认证</h2><p>经过严格的测试和审核，我们的除草机 SmartCut X1 成功通过了欧盟CE认证。这标志着该产品完全符合欧盟的安全、健康和环保要求，可以正式进入欧洲市场销售。</p>`,
       categoryId: productNewsCatId,
       status: "PUBLISHED",
@@ -462,8 +523,10 @@ async function main() {
     },
     {
       title: "2024年产品路线图发布",
+      titleEn: "2024 Product Roadmap Released",
       slug: "2024-product-roadmap",
       summary: "公司发布2024年度产品规划，多款新品即将问世。",
+      summaryEn: "The company has released its 2024 product roadmap with multiple new products on the horizon.",
       content: `<h2>2024产品路线图</h2><p>公司正式发布2024年度产品路线图，计划在今年推出多款创新产品，包括新一代AI擦窗机器人、智能园艺管理系统等。</p>`,
       categoryId: companyNewsCatId,
       status: "PUBLISHED",
@@ -472,8 +535,10 @@ async function main() {
     },
     {
       title: "智能家居行业发展趋势分析",
+      titleEn: "Smart Home Industry Trends Analysis",
       slug: "smart-home-industry-trends-2024",
       summary: "深度分析2024年智能家居行业发展趋势。",
+      summaryEn: "In-depth analysis of 2024 smart home industry development trends.",
       content: `<h2>智能家居行业趋势</h2><p>随着AI技术的发展和5G网络的普及，智能家居行业正迎来新一轮的快速发展期。预计2024年全球智能家居市场规模将突破2000亿美元。</p>`,
       categoryId: industryNewsCatId,
       status: "PUBLISHED",
@@ -482,8 +547,10 @@ async function main() {
     },
     {
       title: "冬季产品使用和保养注意事项",
+      titleEn: "Winter Product Usage and Maintenance Tips",
       slug: "winter-product-maintenance-tips",
       summary: "冬季来临，了解智能产品的正确使用和保养方法。",
+      summaryEn: "As winter approaches, learn the proper usage and maintenance methods for smart products.",
       content: `<h2>冬季保养指南</h2><p>随着冬季气温降低，智能擦窗机和除草机产品需要特别注意使用环境和保养方法。以下是一些实用的冬季保养建议。</p>`,
       categoryId: productNewsCatId,
       status: "PUBLISHED",

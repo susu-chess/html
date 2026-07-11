@@ -1,22 +1,27 @@
 export const dynamic = "force-dynamic"
 import { NextRequest } from "next/server"
 import prisma from "@/lib/db"
-import { success, error } from "@/lib/api-helpers"
+import { success } from "@/lib/api-helpers"
+import { localizeProduct, localizeCategory } from "@/lib/i18n-helpers"
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ slug: string }> }
+) {
   const { slug } = await params
+  const locale = req.nextUrl.searchParams.get("locale") || "zh-CN"
+
   const product = await prisma.product.findFirst({
     where: { slug, deletedAt: null, isActive: true },
-    include: { category: true },
+    include: {
+      category: { select: { name: true, nameEn: true, slug: true } },
+    },
   })
 
-  if (!product) return error("产品不存在", 404)
+  if (!product) return success(null)
 
-  // Increment view count
-  await prisma.product.update({
-    where: { id: product.id },
-    data: { viewCount: { increment: 1 } },
-  })
+  const localized = localizeProduct(product, locale)
+  localized.category = product.category ? localizeCategory(product.category, locale) : null
 
-  return success(product)
+  return success(localized)
 }
