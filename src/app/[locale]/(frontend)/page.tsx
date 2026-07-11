@@ -25,6 +25,7 @@ type NewsItem = {
 
 export default function HomePage() {
   const t = useTranslations("home")
+  const tc = useTranslations("common")
   const [hotProducts, setHotProducts] = useState<Product[]>([])
   const [latestNews, setLatestNews] = useState<NewsItem[]>([])
   const [hotDownloads, setHotDownloads] = useState<any[]>([])
@@ -78,8 +79,8 @@ export default function HomePage() {
             <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
               className="grid grid-cols-2 gap-4">
               {[
-                { label: t("common.windowCleanerType"), cls: "from-blue-100 to-blue-200 text-blue-600" },
-                { label: t("common.lawnMowerType"), cls: "from-green-100 to-green-200 text-green-600" },
+                { label: tc("windowCleanerType"), cls: "from-blue-100 to-blue-200 text-blue-600" },
+                { label: tc("lawnMowerType"), cls: "from-green-100 to-green-200 text-green-600" },
                 { label: t("rdCapability"), cls: "from-indigo-100 to-indigo-200 text-indigo-600" },
                 { label: t("qualityService"), cls: "from-orange-100 to-orange-200 text-orange-600" },
               ].map((item) => (

@@ -2,6 +2,7 @@
 
 import { Suspense } from "react"
 import { useState, useEffect, useCallback } from "react"
+import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button"
@@ -20,6 +21,7 @@ type Product = {
 type PaginatedData = { data: Product[]; total: number; page: number; pageSize: number; totalPages: number }
 
 function ProductsContent() {
+  const t = useTranslations("products")
   const searchParams = useSearchParams()
   const type = searchParams.get("type") || ""
   const isHot = searchParams.get("isHot") || ""
