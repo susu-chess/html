@@ -85,8 +85,8 @@ export function proxy(request: NextRequest) {
   const adminResponse = adminGuard(request)
   if (adminResponse) return adminResponse
 
-  // If it's an admin path that we already passed auth for, just continue
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
+  // If it's an admin/api path — skip locale prefixing
+  if (pathname.startsWith('/admin') || pathname.startsWith('/api')) {
     return NextResponse.next()
   }
 
