@@ -1,34 +1,37 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
 import { Breadcrumb } from "@/components/frontend/Breadcrumb"
 import { Star, Target, Eye, Heart, Users, Award, Globe, TrendingUp } from "lucide-react"
 
-const milestones = [
-  { year: "2023", event: "发布新一代AI智能擦窗机，智能化程度大幅提升，获得市场广泛好评" },
-  { year: "2022", event: "除草机产品线正式投产，进入园艺智能设备市场，拓展产品矩阵" },
-  { year: "2021", event: "获得国家高新技术企业认定，研发实力获得权威认可" },
-  { year: "2020", event: "首款智能擦窗机上市，迅速占领市场份额，赢得用户口碑" },
-  { year: "2019", event: "公司正式成立，组建核心研发团队，开始智能清洁产品的研发" },
-]
-
-const values = [
-  { icon: Star, title: "使命", desc: "用科技让生活更简单" },
-  { icon: Target, title: "愿景", desc: "成为全球领先的智能家居品牌" },
-  { icon: Eye, title: "价值观", desc: "创新、品质、诚信、共赢" },
-  { icon: Heart, title: "理念", desc: "以用户为中心，持续创新" },
-]
-
-const numbers = [
-  { icon: Users, value: "10万+", label: "服务用户" },
-  { icon: Globe, value: "20+", label: "出口国家" },
-  { icon: Award, value: "50+", label: "技术专利" },
-  { icon: TrendingUp, value: "300%", label: "年增长率" },
-]
-
 export default function AboutPage() {
+  const t = useTranslations("about")
+
+  const milestones = [
+    { year: "2023", event: t("milestone2023") },
+    { year: "2022", event: t("milestone2022") },
+    { year: "2021", event: t("milestone2021") },
+    { year: "2020", event: t("milestone2020") },
+    { year: "2019", event: t("milestone2019") },
+  ]
+
+  const values = [
+    { icon: Star, title: t("mission"), desc: t("missionDesc") },
+    { icon: Target, title: t("vision"), desc: t("visionDesc") },
+    { icon: Eye, title: t("values"), desc: t("valuesDesc") },
+    { icon: Heart, title: t("philosophy"), desc: t("philosophyDesc") },
+  ]
+
+  const numbers = [
+    { icon: Users, value: "10万+", label: t("users") },
+    { icon: Globe, value: "20+", label: t("countries") },
+    { icon: Award, value: "50+", label: t("patents") },
+    { icon: TrendingUp, value: "300%", label: t("growth") },
+  ]
+
   const [contact, setContact] = useState<any>(null)
 
   useEffect(() => {
@@ -40,13 +43,13 @@ export default function AboutPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      <Breadcrumb items={[{ label: "关于我们" }]} />
+      <Breadcrumb items={[{ label: t("title") }]} />
 
       {/* Hero */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">关于我们</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-4">{t("title")}</h1>
         <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          我们是一家专注于智能家居产品研发与销售的高科技企业，致力于为全球用户提供智能、便捷的家居清洁解决方案。
+          {t("description")}
         </p>
       </motion.div>
 
@@ -81,7 +84,7 @@ export default function AboutPage() {
 
       {/* Timeline */}
       <div className="mb-16">
-        <h2 className="text-2xl font-bold text-center mb-10">发展历程</h2>
+        <h2 className="text-2xl font-bold text-center mb-10">{t("developmentHistory")}</h2>
         <div className="space-y-6 max-w-3xl mx-auto">
           {milestones.map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
@@ -98,22 +101,22 @@ export default function AboutPage() {
 
       {/* Contact Section */}
       <div className="bg-blue-600 text-white rounded-2xl p-8 md:p-12 text-center">
-        <h2 className="text-2xl font-bold mb-4">联系我们</h2>
-        <p className="text-blue-100 mb-6">欢迎随时联系我们，我们将竭诚为您服务</p>
+        <h2 className="text-2xl font-bold mb-4">{t("contactTitle")}</h2>
+        <p className="text-blue-100 mb-6">{t("contactDesc")}</p>
         <div className="grid sm:grid-cols-3 gap-6 max-w-2xl mx-auto">
           {contact && (
             <>
               <div>
-                <p className="font-semibold mb-1">电话</p>
+                <p className="font-semibold mb-1">{t("phone")}</p>
                 <p className="text-blue-100">{contact.phone || "400-888-8888"}</p>
               </div>
               <div>
-                <p className="font-semibold mb-1">邮箱</p>
+                <p className="font-semibold mb-1">{t("email")}</p>
                 <p className="text-blue-100">{contact.email || "info@smartproducts.com"}</p>
               </div>
               <div>
-                <p className="font-semibold mb-1">地址</p>
-                <p className="text-blue-100">{contact.address || "中国·深圳"}</p>
+                <p className="font-semibold mb-1">{t("address")}</p>
+                <p className="text-blue-100">{contact.address || "Shenzhen, China"}</p>
               </div>
             </>
           )}

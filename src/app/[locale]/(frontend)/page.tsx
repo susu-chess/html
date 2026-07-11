@@ -1,8 +1,9 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { ArrowRight, Download, Phone, Shield, Star, Truck, Flame, FileText } from "lucide-react"
+import { ArrowRight, Download, Phone, Shield, Star, Truck, Flame } from "lucide-react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -23,6 +24,7 @@ type NewsItem = {
 }
 
 export default function HomePage() {
+  const t = useTranslations("home")
   const [hotProducts, setHotProducts] = useState<Product[]>([])
   const [latestNews, setLatestNews] = useState<NewsItem[]>([])
   const [hotDownloads, setHotDownloads] = useState<any[]>([])
@@ -46,10 +48,10 @@ export default function HomePage() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: Star, title: "品质保证", desc: "严选材料，精工制造" },
-              { icon: Truck, title: "全国配送", desc: "快速物流，送货上门" },
-              { icon: Shield, title: "售后服务", desc: "保修期内，无忧售后" },
-              { icon: Phone, title: "技术支持", desc: "专业团队，在线服务" },
+              { icon: Star, title: t("qualityAssurance"), desc: t("qualityAssuranceDesc") },
+              { icon: Truck, title: t("nationwideDelivery"), desc: t("nationwideDeliveryDesc") },
+              { icon: Shield, title: t("afterSalesService"), desc: t("afterSalesServiceDesc") },
+              { icon: Phone, title: t("techSupport"), desc: t("techSupportDesc") },
             ].map((item) => (
               <div key={item.title} className="text-center">
                 <div className="w-14 h-14 mx-auto mb-4 bg-blue-50 rounded-xl flex items-center justify-center">
@@ -68,22 +70,18 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">关于我们</h2>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                我们是一家专注于智能家居产品研发与销售的高科技企业。公司拥有强大的研发团队和先进的生产设备，致力于为全球用户提供智能、便捷的家居清洁解决方案。
-              </p>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                我们的智能擦窗机和除草机产品采用最新的AI技术，具有高效、安全、易用的特点，深受广大用户喜爱。
-              </p>
-              <Link href="/about"><Button variant="outline">了解更多 <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("aboutTitle")}</h2>
+              <p className="text-gray-600 leading-relaxed mb-6">{t("aboutText1")}</p>
+              <p className="text-gray-600 leading-relaxed mb-6">{t("aboutText2")}</p>
+              <Link href="/about"><Button variant="outline">{t("learnMore")} <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
               className="grid grid-cols-2 gap-4">
               {[
-                { label: "智能擦窗机", cls: "from-blue-100 to-blue-200 text-blue-600" },
-                { label: "除草机", cls: "from-green-100 to-green-200 text-green-600" },
-                { label: "研发实力", cls: "from-indigo-100 to-indigo-200 text-indigo-600" },
-                { label: "品质服务", cls: "from-orange-100 to-orange-200 text-orange-600" },
+                { label: t("common.windowCleanerType"), cls: "from-blue-100 to-blue-200 text-blue-600" },
+                { label: t("common.lawnMowerType"), cls: "from-green-100 to-green-200 text-green-600" },
+                { label: t("rdCapability"), cls: "from-indigo-100 to-indigo-200 text-indigo-600" },
+                { label: t("qualityService"), cls: "from-orange-100 to-orange-200 text-orange-600" },
               ].map((item) => (
                 <div key={item.label} className={`aspect-square bg-gradient-to-br ${item.cls} rounded-2xl flex items-center justify-center`}>
                   <span className={`font-bold text-lg ${item.cls.split(" ")[2]}`}>{item.label}</span>
@@ -99,8 +97,8 @@ export default function HomePage() {
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">热门产品</h2>
-              <p className="text-gray-500 max-w-2xl mx-auto">精选热门智能产品，满足不同场景需求</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("hotProducts")}</h2>
+              <p className="text-gray-500 max-w-2xl mx-auto">{t("hotProductsDesc")}</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {hotProducts.map((p, i) => (
@@ -108,7 +106,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="text-center mt-8">
-              <Link href="/products"><Button variant="outline" size="lg">查看全部产品 <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
+              <Link href="/products"><Button variant="outline" size="lg">{t("viewAllProducts")} <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
             </div>
           </div>
         </section>
@@ -118,21 +116,21 @@ export default function HomePage() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">产品中心</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto">我们提供多款智能擦窗机和除草机产品</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("productCenter")}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t("productCenterDesc")}</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             {[
-              { href: "/products?type=WINDOW_CLEANER", label: "智能擦窗机", bg: "from-blue-100 to-blue-200", color: "text-blue-600", desc: "全自动智能清洁，适用于各种玻璃表面" },
-              { href: "/products?type=LAWN_MOWER", label: "除草机", bg: "from-green-100 to-green-200", color: "text-green-600", desc: "高效除草机器人，享受智能园艺乐趣" },
+              { href: "/products?type=WINDOW_CLEANER", label: t("windowCleanerSeries"), bg: "from-blue-100 to-blue-200", color: "text-blue-600", desc: t("windowCleanerSeriesDesc") },
+              { href: "/products?type=LAWN_MOWER", label: t("lawnMowerSeries"), bg: "from-green-100 to-green-200", color: "text-green-600", desc: t("lawnMowerSeriesDesc") },
             ].map((cat) => (
               <Link key={cat.href} href={cat.href} className="group">
                 <Card className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow">
                   <div className={`aspect-video bg-gradient-to-br ${cat.bg} flex items-center justify-center`}>
-                    <span className={`text-4xl font-bold ${cat.color}`}>{cat.label}</span>
+                    <span className={`text-4xl font-bold ${cat.color}`}>{cat.label.split("系列")[0]}</span>
                   </div>
                   <CardHeader>
-                    <CardTitle className={`group-hover:${cat.color.replace("text-", "text-blue-600")} transition-colors`}>{cat.label}系列</CardTitle>
+                    <CardTitle className="group-hover:text-blue-600 transition-colors">{cat.label}</CardTitle>
                     <p className="text-sm text-gray-500">{cat.desc}</p>
                   </CardHeader>
                 </Card>
@@ -147,8 +145,8 @@ export default function HomePage() {
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">最新新闻</h2>
-              <p className="text-gray-500">了解最新的产品动态和公司新闻</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("latestNews")}</h2>
+              <p className="text-gray-500">{t("latestNewsDesc")}</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {latestNews.map((n, i) => (
@@ -156,7 +154,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="text-center mt-8">
-              <Link href="/news"><Button variant="outline" size="lg">查看全部新闻 <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
+              <Link href="/news"><Button variant="outline" size="lg">{t("viewAllNews")} <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
             </div>
           </div>
         </section>
@@ -167,8 +165,8 @@ export default function HomePage() {
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">热门下载</h2>
-              <p className="text-gray-500">最受欢迎的产品说明书和软件资源</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("hotDownloads")}</h2>
+              <p className="text-gray-500">{t("hotDownloadsDesc")}</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {hotDownloads.map((file, i) => (
@@ -182,7 +180,6 @@ export default function HomePage() {
                   transition={{ delay: i * 0.1 }}
                   className="group flex items-center gap-4 p-4 bg-white rounded-xl border hover:border-blue-200 hover:shadow-md transition-all"
                   onClick={async (e) => {
-                    // Don't prevent default download, but track it
                     try { await fetch(`/api/public/downloads/${file.id}/download`, { method: "POST" }) } catch { /* */ }
                   }}
                 >
@@ -206,7 +203,7 @@ export default function HomePage() {
             </div>
             <div className="text-center mt-8">
               <Link href="/downloads">
-                <Button variant="outline" size="lg">进入下载中心 <ArrowRight className="w-4 h-4 ml-2" /></Button>
+                <Button variant="outline" size="lg">{t("enterDownloadCenter")} <ArrowRight className="w-4 h-4 ml-2" /></Button>
               </Link>
             </div>
           </div>
@@ -217,10 +214,10 @@ export default function HomePage() {
       <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
-            <h2 className="text-3xl font-bold mb-4">需要更多帮助？</h2>
-            <p className="text-blue-100 mb-8 max-w-2xl mx-auto">我们的专业团队随时为您提供产品咨询和技术支持服务</p>
+            <h2 className="text-3xl font-bold mb-4">{t("ctaTitle")}</h2>
+            <p className="text-blue-100 mb-8 max-w-2xl mx-auto">{t("ctaDesc")}</p>
             <Link href="/contact">
-              <Button size="lg" variant="secondary" className="text-blue-700 font-semibold">立即联系我们 <ArrowRight className="w-4 h-4 ml-2" /></Button>
+              <Button size="lg" variant="secondary" className="text-blue-700 font-semibold">{t("ctaButton")} <ArrowRight className="w-4 h-4 ml-2" /></Button>
             </Link>
           </motion.div>
         </div>
