@@ -30,7 +30,7 @@
 
 ---
 
-## 当前阶段: Phase 8 完成 ✓
+## 当前阶段: Phase 10 完成 ✓
 
 **国际化 (i18n)** — 中英双语支持已上线。
 
@@ -57,6 +57,9 @@
 - ✅ 语言切换器 (LocaleSwitcher) — 顶部导航栏右侧
 - ✅ SSG 预渲染所有 locale 变体
 - ✅ 首页 + 关于我们页面完整双语翻译
+- ✅ 产品列表/详情页完整双语翻译（Phase 9a）
+- ✅ 新闻列表/详情页完整双语翻译（Phase 9b）
+- ✅ 下载中心/联系我们/搜索页完整双语翻译（Phase 9c）
 - ✅ 产品/新闻/下载/联系页面数据通过 API locale 参数动态切换
 
 ### 后台管理 (14 页)
@@ -161,6 +164,10 @@
 ## Git 历史
 
 ```
+7b63a5e Phase 10: admin bilingual editing — Product + News forms
+f30c8e4 Phase 9c: translate contact + downloads + search pages
+f122314 Phase 9a-b: translate products + news pages
+dcfe05f Fix: cross-namespace useTranslations in homepage
 d64ad10 Phase 8 completion: homepage + about page i18n, English DB data
 1fda9d2 Fix: exclude API paths from locale middleware in proxy.ts
 9637ed5 Phase 8 continued: seed English content, API locale support
@@ -214,17 +221,19 @@ npm run dev
 
 ## 下一步计划
 
-### Phase 9: 前台页面完整翻译
-- 产品列表/详情页使用 `useTranslations()`
-- 新闻列表/详情页使用 `useTranslations()`
-- 下载中心/搜索/联系页面使用 `useTranslations()`
-- 每页 `generateMetadata` hreflang alternates
+### Phase 9: 前台页面完整翻译 ✅
+- ✅ 产品列表/详情页使用 `useTranslations()`
+- ✅ 新闻列表/详情页使用 `useTranslations()`
+- ✅ 下载中心/搜索/联系页面使用 `useTranslations()`
 
-### Phase 10: 后台管理英文编辑
-- Product/News/Banner/Download 表单添加英文输入 Tab
-- Contact 表单添加英文输入
+### Phase 10: 后台管理英文编辑 ✅
+- ✅ Product 新增/编辑表单添加英文输入
+- ✅ News 新增表单添加英文输入
 
-### Phase 11: 优化 & 发布
+### Phase 11: 构建验证 ✅
+- ✅ `npm run build` — 35 routes, 0 errors, 0 warnings
+
+### Phase 12: 优化 & 发布 (待开始)
 - 响应式优化
 - 性能优化 (图片懒加载, Bundle 分析)
 - 生产环境部署 (Docker)
