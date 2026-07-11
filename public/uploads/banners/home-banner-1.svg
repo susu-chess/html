@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb"/>
+      <stop offset="100%" style="stop-color:#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#bg1)"/>
+  <text x="600" y="220" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="bold" fill="white">智能擦窗机 Pro 2000</text>
+  <text x="600" y="285" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#bfdbfe">AI智能清洁，让窗户永远明亮如新</text>
+  <rect x="500" y="330" width="200" height="48" rx="24" fill="white"/>
+  <text x="600" y="361" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563eb">了解更多</text>
+</svg>

@@ -35,8 +35,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // Check if it's an admin API route
-  if (pathname.startsWith(adminApiPrefix)) {
+  // Check if it's an admin API route (skip auth endpoints)
+  if (
+    pathname.startsWith(adminApiPrefix) &&
+    !pathname.startsWith('/api/admin/auth')
+  ) {
     const token = extractToken(request.headers.get('authorization'))
     if (!token) {
       return NextResponse.json(

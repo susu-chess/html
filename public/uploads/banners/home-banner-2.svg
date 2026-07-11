@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669"/>
+      <stop offset="100%" style="stop-color:#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#bg2)"/>
+  <text x="600" y="220" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="bold" fill="white">除草机 SmartCut X1</text>
+  <text x="600" y="285" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#a7f3d0">智能除草，解放您的双手</text>
+  <rect x="500" y="330" width="200" height="48" rx="24" fill="white"/>
+  <text x="600" y="361" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#059669">了解更多</text>
+</svg>

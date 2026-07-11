@@ -1,7 +1,14 @@
 import { PrismaClient } from "@prisma/client"
+import { PrismaPg } from "@prisma/adapter-pg"
+import { Pool } from "pg"
 import bcrypt from "bcryptjs"
 
-const prisma = new PrismaClient()
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL!,
+  max: 5,
+})
+const adapter = new PrismaPg(pool)
+const prisma = new PrismaClient({ adapter })
 
 async function main() {
   console.log("🌱 Seeding database...")
@@ -417,23 +424,28 @@ async function main() {
   console.log("✅ Banners created")
 
   // ========== News ==========
+  // Resolve category IDs first
+  const productNewsCatId = (await prisma.category.findFirst({ where: { slug: "product-news", type: "NEWS" } }))!.id
+  const companyNewsCatId = (await prisma.category.findFirst({ where: { slug: "company-news", type: "NEWS" } }))!.id
+  const industryNewsCatId = (await prisma.category.findFirst({ where: { slug: "industry-news", type: "NEWS" } }))!.id
+
   const newsItems = [
     {
       title: "智能擦窗机 Pro 2000 新品发布，开启智能清洁新时代",
       slug: "window-cleaner-pro-2000-launch",
       summary: "全新一代智能擦窗机 Pro 2000 正式发布，搭载AI路径规划技术，清洁效率大幅提升。",
       content: `<h2>智能擦窗机 Pro 2000 新品发布</h2><p>我们很高兴地宣布，全新一代智能擦窗机 Pro 2000 正式发布。该产品搭载了先进的AI路径规划技术，能够智能识别窗户边缘和障碍物，实现高效全面的清洁覆盖。Pro 2000 的清洁效率相比上一代产品提升了50%，电池续航时间延长至2小时，可以持续清洁更大面积。</p>`,
-      categoryId: productNewsCatId(),
+      categoryId: productNewsCatId,
       status: "PUBLISHED",
       isTop: true,
       publishedAt: new Date("2024-01-15"),
     },
     {
-      title: "公司荣获"国家高新技术企业"认定",
+      title: "公司荣获「国家高新技术企业」认定",
       slug: "national-high-tech-certification",
       summary: "经科技部认定，我公司获得国家高新技术企业称号。",
-      content: `<h2>荣获国家高新技术企业认定</h2><p>经国家科技部审核批准，我公司正式获得"国家高新技术企业"认定。这是对公司多年来坚持技术创新、持续研发投入的充分肯定。</p>`,
-      categoryId: companyNewsCatId(),
+      content: `<h2>荣获国家高新技术企业认定</h2><p>经国家科技部审核批准，我公司正式获得国家高新技术企业认定。这是对公司多年来坚持技术创新、持续研发投入的充分肯定。</p>`,
+      categoryId: companyNewsCatId,
       status: "PUBLISHED",
       isTop: true,
       publishedAt: new Date("2024-01-10"),
@@ -443,7 +455,7 @@ async function main() {
       slug: "smartcut-x1-ce-certification",
       summary: "SmartCut X1 通过欧盟CE认证，产品质量获国际认可。",
       content: `<h2>SmartCut X1 获CE认证</h2><p>经过严格的测试和审核，我们的除草机 SmartCut X1 成功通过了欧盟CE认证。这标志着该产品完全符合欧盟的安全、健康和环保要求，可以正式进入欧洲市场销售。</p>`,
-      categoryId: productNewsCatId(),
+      categoryId: productNewsCatId,
       status: "PUBLISHED",
       isTop: false,
       publishedAt: new Date("2024-01-05"),
@@ -453,7 +465,7 @@ async function main() {
       slug: "2024-product-roadmap",
       summary: "公司发布2024年度产品规划，多款新品即将问世。",
       content: `<h2>2024产品路线图</h2><p>公司正式发布2024年度产品路线图，计划在今年推出多款创新产品，包括新一代AI擦窗机器人、智能园艺管理系统等。</p>`,
-      categoryId: companyNewsCatId(),
+      categoryId: companyNewsCatId,
       status: "PUBLISHED",
       isTop: false,
       publishedAt: new Date("2023-12-28"),
@@ -463,7 +475,7 @@ async function main() {
       slug: "smart-home-industry-trends-2024",
       summary: "深度分析2024年智能家居行业发展趋势。",
       content: `<h2>智能家居行业趋势</h2><p>随着AI技术的发展和5G网络的普及，智能家居行业正迎来新一轮的快速发展期。预计2024年全球智能家居市场规模将突破2000亿美元。</p>`,
-      categoryId: industryNewsCatId(),
+      categoryId: industryNewsCatId,
       status: "PUBLISHED",
       isTop: false,
       publishedAt: new Date("2024-01-01"),
@@ -473,23 +485,12 @@ async function main() {
       slug: "winter-product-maintenance-tips",
       summary: "冬季来临，了解智能产品的正确使用和保养方法。",
       content: `<h2>冬季保养指南</h2><p>随着冬季气温降低，智能擦窗机和除草机产品需要特别注意使用环境和保养方法。以下是一些实用的冬季保养建议。</p>`,
-      categoryId: productNewsCatId(),
+      categoryId: productNewsCatId,
       status: "PUBLISHED",
       isTop: false,
       publishedAt: new Date("2023-12-20"),
     },
   ]
-
-  // Helper functions for category IDs
-  async function productNewsCatId() {
-    return (await prisma.category.findFirst({ where: { slug: "product-news", type: "NEWS" } }))!.id
-  }
-  async function companyNewsCatId() {
-    return (await prisma.category.findFirst({ where: { slug: "company-news", type: "NEWS" } }))!.id
-  }
-  async function industryNewsCatId() {
-    return (await prisma.category.findFirst({ where: { slug: "industry-news", type: "NEWS" } }))!.id
-  }
 
   for (const news of newsItems) {
     await prisma.news.upsert({
