@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import { useTranslations } from "next-intl"
 import { Breadcrumb } from "@/components/frontend/Breadcrumb"
 import { NewsCard } from "@/components/frontend/NewsCard"
 import { Button } from "@/components/ui/button"
@@ -13,6 +14,7 @@ type NewsItem = {
 }
 
 export default function NewsPage() {
+  const t = useTranslations("news")
   const [data, setData] = useState<NewsItem[]>([])
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
@@ -37,19 +39,19 @@ export default function NewsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      <Breadcrumb items={[{ label: "新闻资讯" }]} />
+      <Breadcrumb items={[{ label: t("title") }]} />
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">新闻资讯</h1>
-          <p className="text-gray-500 mt-1">了解最新的产品动态和公司新闻 · 共 {total} 篇</p>
+          <h1 className="text-3xl font-bold text-gray-900">{t("title")}</h1>
+          <p className="text-gray-500 mt-1">{t("subtitle")} · {t("count", { count: total })}</p>
         </div>
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-            <Input className="pl-9 w-48 lg:w-64" placeholder="搜索新闻..." value={searchInput} onChange={(e) => setSearchInput(e.target.value)} />
+            <Input className="pl-9 w-48 lg:w-64" placeholder={t("search")} value={searchInput} onChange={(e) => setSearchInput(e.target.value)} />
           </div>
-          <Button type="submit" variant="outline">搜索</Button>
+          <Button type="submit" variant="outline">{t("searchButton")}</Button>
         </form>
       </div>
 
@@ -74,8 +76,8 @@ export default function NewsPage() {
         </div>
       ) : (
         <div className="text-center py-20 text-gray-400">
-          <p className="text-lg">暂无新闻</p>
-          <p className="text-sm mt-2">请先在后台管理中添加新闻</p>
+          <p className="text-lg">{t("noNews")}</p>
+          <p className="text-sm mt-2">{t("noNewsDesc")}</p>
         </div>
       )}
 

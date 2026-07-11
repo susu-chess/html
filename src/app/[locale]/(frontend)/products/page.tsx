@@ -50,30 +50,30 @@ function ProductsContent() {
 
   const handleSearch = (e: React.FormEvent) => { e.preventDefault(); setSearch(searchInput); setPage(1) }
 
-  const title = type === "WINDOW_CLEANER" ? "智能擦窗机" : type === "LAWN_MOWER" ? "除草机" : "全部产品"
+  const title = type === "WINDOW_CLEANER" ? t("windowCleaner") : type === "LAWN_MOWER" ? t("lawnMower") : t("title")
 
   return (
     <div>
-      <Breadcrumb items={[{ label: "产品中心" }]} />
+      <Breadcrumb items={[{ label: t("title") }]} />
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
-          <p className="text-gray-500 mt-1">{data ? `共 ${data.total} 个产品` : "加载中..."}</p>
+          <p className="text-gray-500 mt-1">{data ? t("count", { count: data.total }) : t("loading")}</p>
         </div>
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-            <Input className="pl-9 w-48 lg:w-64" placeholder="搜索产品..." value={searchInput} onChange={(e) => setSearchInput(e.target.value)} />
+            <Input className="pl-9 w-48 lg:w-64" placeholder={t("search")} value={searchInput} onChange={(e) => setSearchInput(e.target.value)} />
           </div>
-          <Button type="submit" variant="outline">搜索</Button>
+          <Button type="submit" variant="outline">{t("searchButton")}</Button>
         </form>
       </div>
       <div className="flex gap-2 mb-8 flex-wrap">
         {[
-          { label: "全部", href: "/products" },
-          { label: "智能擦窗机", href: "/products?type=WINDOW_CLEANER" },
-          { label: "除草机", href: "/products?type=LAWN_MOWER" },
-          { label: "热门产品", href: "/products?isHot=true" },
+          { label: t("all"), href: "/products" },
+          { label: t("windowCleaner"), href: "/products?type=WINDOW_CLEANER" },
+          { label: t("lawnMower"), href: "/products?type=LAWN_MOWER" },
+          { label: t("hotProducts"), href: "/products?isHot=true" },
         ].map((tab) => (
           <Link key={tab.href} href={tab.href}>
             <Button variant={
@@ -105,8 +105,8 @@ function ProductsContent() {
         </div>
       ) : (
         <div className="text-center py-20 text-gray-400">
-          <p className="text-lg">暂无产品数据</p>
-          <p className="text-sm mt-2">请先在后台管理中添加产品</p>
+          <p className="text-lg">{t("noProducts")}</p>
+          <p className="text-sm mt-2">{t("noProductsDesc")}</p>
         </div>
       )}
 

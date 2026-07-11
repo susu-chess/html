@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, use } from "react"
+import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -16,6 +17,8 @@ type NewsDetail = {
 
 export default function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
+  const t = useTranslations("newsDetail")
+  const tn = useTranslations("news")
   const [news, setNews] = useState<NewsDetail | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -42,30 +45,30 @@ export default function NewsDetailPage({ params }: { params: Promise<{ slug: str
   if (!news) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">新闻不存在</h1>
-        <Link href="/news"><Button>返回新闻列表</Button></Link>
+        <h1 className="text-2xl font-bold text-gray-900 mb-4">{t("notFound")}</h1>
+        <Link href="/news"><Button>{t("backToList")}</Button></Link>
       </div>
     )
   }
 
   return (
     <article className="max-w-4xl mx-auto px-4 py-12">
-      <Breadcrumb items={[{ label: "新闻资讯", href: "/news" }, { label: news.title }]} />
+      <Breadcrumb items={[{ label: tn("title"), href: "/news" }, { label: news.title }]} />
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         {/* Meta */}
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {news.category && <Badge variant="secondary">{news.category.name}</Badge>}
-          {news.isTop && <Badge className="bg-red-500 text-white border-0">置顶</Badge>}
+          {news.isTop && <Badge className="bg-red-500 text-white border-0">{t("pinned")}</Badge>}
           {news.publishedAt && (
             <span className="flex items-center gap-1 text-sm text-gray-400">
               <Calendar className="w-3.5 h-3.5" />
-              {new Date(news.publishedAt).toLocaleDateString("zh-CN")}
+              {new Date(news.publishedAt).toLocaleDateString()}
             </span>
           )}
           <span className="flex items-center gap-1 text-sm text-gray-400">
             <Eye className="w-3.5 h-3.5" />
-            {news.viewCount} 次阅读
+            {t("readCount", { count: news.viewCount })}
           </span>
         </div>
 
@@ -83,13 +86,13 @@ export default function NewsDetailPage({ params }: { params: Promise<{ slug: str
         {news.content ? (
           <div className="prose max-w-none text-gray-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: news.content }} />
         ) : (
-          <p className="text-gray-400 text-center py-8">暂无正文内容</p>
+          <p className="text-gray-400 text-center py-8">{t("noContent")}</p>
         )}
 
         {/* Back */}
         <div className="mt-12 pt-8 border-t">
           <Link href="/news">
-            <Button variant="outline"><ArrowLeft className="w-4 h-4 mr-2" />返回新闻列表</Button>
+            <Button variant="outline"><ArrowLeft className="w-4 h-4 mr-2" />{t("backToList")}</Button>
           </Link>
         </div>
       </motion.div>

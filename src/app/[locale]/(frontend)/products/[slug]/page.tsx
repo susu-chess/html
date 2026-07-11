@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, use } from "react"
+import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -24,6 +25,8 @@ type SpecItem = { key: string; value: string }
 
 export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
+  const t = useTranslations("productDetail")
+  const tc = useTranslations("common")
   const [product, setProduct] = useState<ProductDetail | null>(null)
   const [related, setRelated] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
@@ -67,8 +70,8 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
   if (!product) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">产品不存在</h1>
-        <Link href="/products"><Button>返回产品中心</Button></Link>
+        <h1 className="text-2xl font-bold text-gray-900 mb-4">{t("notFound")}</h1>
+        <Link href="/products"><Button>{t("goBack")}</Button></Link>
       </div>
     )
   }
@@ -81,8 +84,8 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
       <Breadcrumb items={[
-        { label: "产品中心", href: "/products" },
-        { label: product.type === "WINDOW_CLEANER" ? "智能擦窗机" : "除草机", href: `/products?type=${product.type}` },
+        { label: tc("windowCleanerType"), href: "/products" },
+        { label: product.type === "WINDOW_CLEANER" ? tc("windowCleanerType") : tc("lawnMowerType"), href: `/products?type=${product.type}` },
         { label: product.name },
       ]} />
 
@@ -94,7 +97,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
             {product.thumbnail ? (
               <img src={product.thumbnail} alt={product.name} className="w-full h-full object-cover" />
             ) : (
-              <span className="text-4xl font-bold text-blue-300">产品图片</span>
+              <span className="text-4xl font-bold text-blue-300">{t("productImage")}</span>
             )}
           </div>
           {images.length > 0 && (
@@ -111,17 +114,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
         {/* Info */}
         <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}>
           <div className="flex gap-2 mb-3">
-            <Badge variant="secondary">{product.type === "WINDOW_CLEANER" ? "智能擦窗机" : "除草机"}</Badge>
-            {product.isHot && <Badge className="bg-red-500 text-white border-0">热销</Badge>}
-            {product.isRecommended && <Badge className="bg-blue-500 text-white border-0">推荐</Badge>}
+            <Badge variant="secondary">{product.type === "WINDOW_CLEANER" ? tc("windowCleanerType") : tc("lawnMowerType")}</Badge>
+            {product.isHot && <Badge className="bg-red-500 text-white border-0">{t("hotTag")}</Badge>}
+            {product.isRecommended && <Badge className="bg-blue-500 text-white border-0">{t("recommendedTag")}</Badge>}
           </div>
 
           <h1 className="text-3xl font-bold text-gray-900 mb-2">{product.name}</h1>
 
           <div className="flex items-center gap-4 text-sm text-gray-500 mb-6">
-            {product.model && <span className="flex items-center gap-1"><Package className="w-3.5 h-3.5" /> 型号: {product.model}</span>}
-            {product.brand && <span className="flex items-center gap-1"><Tag className="w-3.5 h-3.5" /> 品牌: {product.brand}</span>}
-            <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {product.viewCount} 次浏览</span>
+            {product.model && <span className="flex items-center gap-1"><Package className="w-3.5 h-3.5" /> {t("model")}: {product.model}</span>}
+            {product.brand && <span className="flex items-center gap-1"><Tag className="w-3.5 h-3.5" /> {t("brand")}: {product.brand}</span>}
+            <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {t("views", { count: product.viewCount })}</span>
           </div>
 
           <p className="text-gray-600 leading-relaxed mb-6">{product.description}</p>
@@ -134,11 +137,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
           <div className="flex flex-wrap gap-3">
             <Link href="/contact">
-              <Button size="lg">立即咨询</Button>
+              <Button size="lg">{t("consult")}</Button>
             </Link>
             <Link href="/downloads">
               <Button variant="outline" size="lg">
-                <Download className="w-4 h-4 mr-2" />下载说明书
+                <Download className="w-4 h-4 mr-2" />{t("downloadManual")}
               </Button>
             </Link>
           </div>
@@ -149,10 +152,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
       <Tabs defaultValue="specs" className="mb-16">
         <TabsList className="w-full justify-start border-b rounded-none bg-transparent h-auto p-0 gap-0">
           {[
-            { value: "specs", label: "产品参数" },
-            { value: "features", label: "产品特点" },
-            { value: "scenarios", label: "应用场景" },
-            { value: "content", label: "产品详情" },
+            { value: "specs", label: t("specs") },
+            { value: "features", label: t("features") },
+            { value: "scenarios", label: t("scenarios") },
+            { value: "content", label: t("detail") },
           ].map((tab) => (
             <TabsTrigger
               key={tab.value}
@@ -166,7 +169,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
         <TabsContent value="specs" className="mt-8">
           <Card>
-            <CardHeader><CardTitle>产品参数</CardTitle></CardHeader>
+            <CardHeader><CardTitle>{t("specs")}</CardTitle></CardHeader>
             <CardContent>
               {specs.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
@@ -178,7 +181,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-400">暂无参数信息</p>
+                <p className="text-gray-400">{t("noSpecs")}</p>
               )}
             </CardContent>
           </Card>
@@ -186,7 +189,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
         <TabsContent value="features" className="mt-8">
           <Card>
-            <CardHeader><CardTitle>产品特点</CardTitle></CardHeader>
+            <CardHeader><CardTitle>{t("features")}</CardTitle></CardHeader>
             <CardContent>
               {features.length > 0 ? (
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -198,7 +201,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-400">暂无特点信息</p>
+                <p className="text-gray-400">{t("noFeatures")}</p>
               )}
             </CardContent>
           </Card>
@@ -206,7 +209,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
         <TabsContent value="scenarios" className="mt-8">
           <Card>
-            <CardHeader><CardTitle>应用场景</CardTitle></CardHeader>
+            <CardHeader><CardTitle>{t("scenarios")}</CardTitle></CardHeader>
             <CardContent>
               {scenarios.length > 0 ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -217,7 +220,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-400">暂无场景信息</p>
+                <p className="text-gray-400">{t("noScenarios")}</p>
               )}
             </CardContent>
           </Card>
@@ -229,7 +232,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               {product.content ? (
                 <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: product.content }} />
               ) : (
-                <p className="text-gray-400">暂无详细信息</p>
+                <p className="text-gray-400">{t("noContent")}</p>
               )}
             </CardContent>
           </Card>
@@ -239,7 +242,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
       {/* Related Products */}
       {related.length > 0 && (
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">相关推荐</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">{t("relatedProducts")}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {related.slice(0, 4).map((p, i) => (
               <ProductCard key={p.id} {...p} index={i} />
