@@ -21,7 +21,7 @@ const adminApiPrefix = '/api/admin'
 // Admin pages that require authentication
 const adminPagePrefix = '/admin'
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Skip static files and public assets
