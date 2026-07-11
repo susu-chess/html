@@ -1,6 +1,7 @@
 "use client"
 
 import { Suspense } from "react"
+import { useTranslations } from "next-intl"
 import { useState, useEffect, useCallback } from "react"
 import { Link } from "@/i18n/navigation"
 import { useSearchParams } from "next/navigation";
@@ -19,6 +20,7 @@ type SearchResults = {
 }
 
 function SearchContent() {
+  const t = useTranslations("search")
   const searchParams = useSearchParams()
   const q = searchParams.get("q") || ""
 
@@ -50,10 +52,10 @@ function SearchContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      <Breadcrumb items={[{ label: "搜索" }]} />
+      <Breadcrumb items={[{ label: t("title") }]} />
 
       <div className="max-w-2xl mx-auto mb-12">
-        <h1 className="text-3xl font-bold text-center mb-6">搜索</h1>
+        <h1 className="text-3xl font-bold text-center mb-6">{t("title")}</h1>
         <form onSubmit={handleSubmit} className="flex gap-2">
           <Input
             className="flex-1 h-12 text-lg"
@@ -156,7 +158,7 @@ function SearchContent() {
         )
       ) : (
         <div className="text-center py-20 text-gray-400">
-          <p className="text-lg">请输入关键词进行搜索</p>
+          <p className="text-lg">{t("pleaseEnter")}</p>
         </div>
       )}
     </div>

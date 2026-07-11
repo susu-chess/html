@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -44,6 +45,7 @@ const sortOptions = [
 ]
 
 export default function DownloadsPage() {
+  const t = useTranslations("downloads")
   const [files, setFiles] = useState<DownloadFile[]>([])
   const [hot, setHot] = useState<DownloadFile[]>([])
   const [stats, setStats] = useState<Stats>({ totalFiles: 0, totalDownloads: 0 })
@@ -91,12 +93,12 @@ export default function DownloadsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      <Breadcrumb items={[{ label: "下载中心" }]} />
+      <Breadcrumb items={[{ label: t("title") }]} />
 
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">下载中心</h1>
-        <p className="text-gray-500 mt-2">下载产品说明书、软件驱动和相关资料</p>
+        <h1 className="text-3xl font-bold text-gray-900">{t("title")}</h1>
+        <p className="text-gray-500 mt-2">{t("description")}</p>
       </motion.div>
 
       {/* Stats Cards */}
@@ -108,7 +110,7 @@ export default function DownloadsPage() {
             </div>
             <div>
               <p className="text-2xl font-bold text-blue-900">{stats.totalFiles}</p>
-              <p className="text-sm text-blue-600/70">文件总数</p>
+              <p className="text-sm text-blue-600/70">{t("totalFiles")}</p>
             </div>
           </CardContent>
         </Card>
@@ -119,7 +121,7 @@ export default function DownloadsPage() {
             </div>
             <div>
               <p className="text-2xl font-bold text-green-900">{stats.totalDownloads.toLocaleString()}</p>
-              <p className="text-sm text-green-600/70">累计下载</p>
+              <p className="text-sm text-green-600/70">{t("totalDownloads")}</p>
             </div>
           </CardContent>
         </Card>
@@ -135,7 +137,7 @@ export default function DownloadsPage() {
         >
           <div className="flex items-center gap-2 mb-4">
             <Flame className="w-5 h-5 text-orange-500" />
-            <h2 className="text-lg font-semibold text-gray-900">热门下载</h2>
+            <h2 className="text-lg font-semibold text-gray-900">{t("hotTitle")}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {hot.map((file, i) => {
@@ -271,8 +273,8 @@ export default function DownloadsPage() {
       ) : (
         <div className="text-center py-20 text-gray-400">
           <Download className="w-12 h-12 mx-auto mb-4" />
-          <p className="text-lg">暂无下载文件</p>
-          <p className="text-sm mt-2">请先在后台管理中上传文件</p>
+          <p className="text-lg">{t("noFiles")}</p>
+          <p className="text-sm mt-2">{t("noFilesDesc")}</p>
         </div>
       )}
 
