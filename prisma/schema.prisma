@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ========== 角色 ==========
+model Role {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  label       String
+  description String?
+  permissions String       @default("[]") // JSON array of Permission strings
+  admins      Admin[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+}
+
+// ========== 管理员 ==========
+model Admin {
+  id          String         @id @default(cuid())
+  username    String         @unique
+  email       String         @unique
+  password    String
+  avatar      String?
+  roleId      String
+  role        Role           @relation(fields: [roleId], references: [id])
+  isActive    Boolean        @default(true)
+  lastLoginAt DateTime?
+  operationLogs OperationLog[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  deletedAt   DateTime?
+}
+
+// ========== 分类 ==========
+model Category {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String
+  description String?
+  type        String        // PRODUCT, DOWNLOAD, NEWS
+  parentId    String?
+  parent      Category?     @relation("CategoryTree", fields: [parentId], references: [id])
+  children    Category[]    @relation("CategoryTree")
+  products    Product[]
+  downloads   DownloadFile[]
+  news        News[]
+  sort        Int           @default(0)
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  @@unique([slug, type])
+}
+
+// ========== 产品 ==========
+model Product {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  description   String         @default("")
+  content       String         @default("")
+  type          String         // WINDOW_CLEANER, LAWN_MOWER
+  categoryId    String
+  category      Category       @relation(fields: [categoryId], references: [id])
+  model         String?
+  brand         String?
+  price         Float?
+  specs         String         @default("[]") // JSON array of ProductSpec
+  features      String         @default("[]") // JSON array of string
+  scenarios     String         @default("[]") // JSON array of string
+  videoUrl      String?
+  thumbnail     String         @default("")
+  images        String         @default("[]") // JSON array of string
+  isActive      Boolean        @default(true)
+  isRecommended Boolean        @default(false)
+  isHot         Boolean        @default(false)
+  sort          Int            @default(0)
+  viewCount     Int            @default(0)
+  downloadFiles DownloadFile[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  deletedAt     DateTime?
+
+  @@index([type])
+  @@index([isActive])
+  @@index([slug])
+}
+
+// ========== 下载文件 ==========
+model DownloadFile {
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
+  fileUrl       String
+  fileType      String   // PDF, DOCX, ZIP, IMAGE, VIDEO
+  fileSize      Int      @default(0)
+  categoryId    String?
+  category      Category? @relation(fields: [categoryId], references: [id])
+  productId     String?
+  product       Product? @relation(fields: [productId], references: [id])
+  downloadCount Int      @default(0)
+  isActive      Boolean  @default(true)
+  sort          Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+
+  @@index([fileType])
+  @@index([isActive])
+}
+
+// ========== 上传文件（通用文件管理） ==========
+model UploadFile {
+  id         String   @id @default(cuid())
+  filename   String
+  originalName String
+  mimeType   String
+  fileSize   Int
+  fileUrl    String
+  filePath   String
+  createdBy  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  deletedAt  DateTime?
+}
+
+// ========== Banner ==========
+model Banner {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String
+  linkUrl     String?
+  isActive    Boolean  @default(true)
+  sort        Int      @default(0)
+  position    String   @default("HOME") // HOME, PRODUCTS, DOWNLOADS, NEWS
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+}
+
+// ========== 新闻 ==========
+model News {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  summary     String?
+  content     String    @default("")
+  thumbnail   String?
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  status      String    @default("DRAFT") // DRAFT, PUBLISHED, ARCHIVED
+  isTop       Boolean   @default(false)
+  viewCount   Int       @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@index([status])
+  @@index([slug])
+}
+
+// ========== 联系我们 ==========
+model Contact {
+  id             String   @id @default(cuid())
+  companyName    String   @default("")
+  address        String   @default("")
+  phone          String   @default("")
+  email          String   @default("")
+  workingHours   String?
+  mapCoordinates String?
+  qrCodeUrl      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  deletedAt      DateTime?
+}
+
+// ========== 留言 ==========
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  content   String
+  isRead    Boolean  @default(false)
+  isReplied Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+}
+
+// ========== 站点设置 ==========
+model SiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   @default("")
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+}
+
+// ========== 访问日志 ==========
+model VisitLog {
+  id        String   @id @default(cuid())
+  ip        String
+  path      String
+  userAgent String?
+  referer   String?
+  userId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@index([createdAt])
+  @@index([path])
+}
+
+// ========== 操作日志 ==========
+model OperationLog {
+  id        String   @id @default(cuid())
+  adminId   String
+  admin     Admin    @relation(fields: [adminId], references: [id])
+  action    String
+  target    String
+  targetId  String?
+  detail    String?
+  ip        String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@index([adminId])
+  @@index([createdAt])
+  @@index([action])
+}

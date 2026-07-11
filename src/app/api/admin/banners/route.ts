@@ -1,0 +1,26 @@
+export const dynamic = "force-dynamic"
+import { NextRequest } from "next/server"
+import prisma from "@/lib/db"
+import { verifyToken, extractToken } from "@/lib/auth"
+import { bannerSchema } from "@/lib/validators"
+import { success, error } from "@/lib/api-helpers"
+
+export async function GET(req: NextRequest) {
+  const token = extractToken(req.headers.get("authorization"))
+  if (!token || !verifyToken(token)) return error("未登录", 401)
+  const data = await prisma.banner.findMany({
+    where: { deletedAt: null },
+    orderBy: { sort: "asc" },
+  })
+  return success(data)
+}
+
+export async function POST(req: Request) {
+  const token = extractToken(req.headers.get("authorization"))
+  if (!token || !verifyToken(token)) return error("未登录", 401)
+  const body = await req.json()
+  const validation = bannerSchema.safeParse(body)
+  if (!validation.success) return error(validation.error.issues[0]?.message || "参数错误")
+  const banner = await prisma.banner.create({ data: validation.data })
+  return success(banner, "创建成功")
+}
