@@ -1,41 +1,46 @@
-import Link from "next/link"
+"use client"
 
-const footerLinks = {
-  products: {
-    title: "产品中心",
-    links: [
-      { label: "智能擦窗机", href: "/products?type=WINDOW_CLEANER" },
-      { label: "除草机", href: "/products?type=LAWN_MOWER" },
-      { label: "产品推荐", href: "/products?isRecommended=true" },
-      { label: "热门产品", href: "/products?sortBy=viewCount" },
-    ],
-  },
-  service: {
-    title: "服务支持",
-    links: [
-      { label: "下载中心", href: "/downloads" },
-      { label: "使用手册", href: "/downloads?type=PDF" },
-      { label: "常见问题", href: "/about" },
-    ],
-  },
-  news: {
-    title: "新闻资讯",
-    links: [
-      { label: "公司新闻", href: "/news" },
-      { label: "产品动态", href: "/news" },
-      { label: "行业资讯", href: "/news" },
-    ],
-  },
-  about: {
-    title: "关于我们",
-    links: [
-      { label: "公司介绍", href: "/about" },
-      { label: "联系我们", href: "/contact" },
-    ],
-  },
-}
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 
 export default function Footer() {
+  const t = useTranslations("footer")
+
+  const footerLinks = {
+    products: {
+      title: t("products"),
+      links: [
+        { label: t("windowCleaner"), href: "/products?type=WINDOW_CLEANER" },
+        { label: t("lawnMower"), href: "/products?type=LAWN_MOWER" },
+        { label: t("recommended"), href: "/products?isRecommended=true" },
+        { label: t("hotProducts"), href: "/products?sortBy=viewCount" },
+      ],
+    },
+    service: {
+      title: t("service"),
+      links: [
+        { label: t("downloads"), href: "/downloads" },
+        { label: t("manuals"), href: "/downloads?type=PDF" },
+        { label: t("faq"), href: "/about" },
+      ],
+    },
+    news: {
+      title: t("newsInfo"),
+      links: [
+        { label: t("companyNews"), href: "/news" },
+        { label: t("productNews"), href: "/news" },
+        { label: t("industryNews"), href: "/news" },
+      ],
+    },
+    about: {
+      title: t("aboutUs"),
+      links: [
+        { label: t("companyIntro"), href: "/about" },
+        { label: t("contactUs"), href: "/contact" },
+      ],
+    },
+  }
+
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -60,13 +65,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm">
-          <p>
-            © {new Date().getFullYear()} 智能产品官网 Smart Products. All rights
-            reserved.
-          </p>
-          <p className="mt-1 text-gray-500">
-            专注智能擦窗机与除草机研发与销售 | 备案号：待备案
-          </p>
+          <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+          <p className="mt-1 text-gray-500">{t("bottomLine")}</p>
         </div>
       </div>
     </footer>

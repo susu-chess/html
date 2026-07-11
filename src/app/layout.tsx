@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
+import { Providers } from "@/components/providers"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
-import { Providers } from "@/components/providers"
 import "./globals.css"
 
 const geistSans = Geist({
@@ -17,19 +17,19 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "智能产品官网 - 智能擦窗机 | 除草机",
-    template: "%s | 智能产品官网",
+    default: "Smart Products - Window Cleaners | Lawn Mowers",
+    template: "%s | Smart Products",
   },
   description:
-    "智能产品官网，专注智能擦窗机和除草机研发与销售，为您提供高品质智能家居产品和专业服务。",
+    "Smart home products — intelligent window cleaners and lawn mowers for modern living.",
   keywords: [
-    "智能擦窗机",
-    "除草机",
-    "智能家居",
-    "清洁机器人",
-    "智能产品",
+    "window cleaner",
+    "lawn mower",
+    "smart home",
+    "cleaning robot",
+    "smart products",
   ],
-  authors: [{ name: "智能产品官网" }],
+  authors: [{ name: "Smart Products" }],
   robots: {
     index: true,
     follow: true,
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "zh_CN",
-    siteName: "智能产品官网",
-    title: "智能产品官网 - 智能擦窗机 | 除草机",
+    siteName: "Smart Products",
+    title: "Smart Products - Window Cleaners | Lawn Mowers",
     description:
-      "智能产品官网，专注智能擦窗机和除草机研发与销售，为您提供高品质智能家居产品和专业服务。",
+      "Smart home products — intelligent window cleaners and lawn mowers for modern living.",
   },
 }
 
@@ -49,20 +49,5 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  return (
-    <html
-      lang="zh-CN"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col">
-        <Providers>
-          <TooltipProvider delay={300}>
-            {children}
-          </TooltipProvider>
-        </Providers>
-        <Toaster richColors position="top-center" />
-      </body>
-    </html>
-  )
+  return children
 }

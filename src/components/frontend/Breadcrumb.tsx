@@ -1,21 +1,25 @@
-import Link from "next/link"
-import { ChevronRight, Home } from "lucide-react"
+"use client"
 
-type Crumb = {
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
+import { ChevronRight } from "lucide-react"
+
+type BreadcrumbItem = {
   label: string
   href?: string
 }
 
-export function Breadcrumb({ items }: { items: Crumb[] }) {
+export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+  const t = useTranslations("common")
+
   return (
-    <nav className="flex items-center gap-1.5 text-sm text-gray-500 mb-6">
-      <Link href="/" className="hover:text-blue-600 transition-colors flex items-center gap-1">
-        <Home className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">首页</span>
+    <nav className="flex items-center gap-1 text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
+      <Link href="/" className="hover:text-blue-600 transition-colors">
+        {t("home")}
       </Link>
       {items.map((item, i) => (
-        <span key={i} className="flex items-center gap-1.5">
-          <ChevronRight className="w-3.5 h-3.5" />
+        <span key={i} className="flex items-center gap-1">
+          <ChevronRight className="w-3 h-3" />
           {item.href ? (
             <Link href={item.href} className="hover:text-blue-600 transition-colors">
               {item.label}

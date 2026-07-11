@@ -38,11 +38,13 @@ model Admin {
 
 // ========== 分类 ==========
 model Category {
-  id          String        @id @default(cuid())
-  name        String
-  slug        String
-  description String?
-  type        String        // PRODUCT, DOWNLOAD, NEWS
+  id            String        @id @default(cuid())
+  name          String
+  nameEn        String        @default("")
+  slug          String
+  description   String?
+  descriptionEn String?
+  type          String        // PRODUCT, DOWNLOAD, NEWS
   parentId    String?
   parent      Category?     @relation("CategoryTree", fields: [parentId], references: [id])
   children    Category[]    @relation("CategoryTree")
@@ -62,9 +64,12 @@ model Category {
 model Product {
   id            String         @id @default(cuid())
   name          String
+  nameEn        String         @default("")
   slug          String         @unique
   description   String         @default("")
+  descriptionEn String         @default("")
   content       String         @default("")
+  contentEn     String         @default("")
   type          String         // WINDOW_CLEANER, LAWN_MOWER
   categoryId    String
   category      Category       @relation(fields: [categoryId], references: [id])
@@ -72,8 +77,11 @@ model Product {
   brand         String?
   price         Float?
   specs         String         @default("[]") // JSON array of ProductSpec
+  specsEn       String         @default("[]") // JSON array of ProductSpec (English)
   features      String         @default("[]") // JSON array of string
+  featuresEn    String         @default("[]") // JSON array of string (English)
   scenarios     String         @default("[]") // JSON array of string
+  scenariosEn   String         @default("[]") // JSON array of string (English)
   videoUrl      String?
   thumbnail     String         @default("")
   images        String         @default("[]") // JSON array of string
@@ -96,7 +104,9 @@ model Product {
 model DownloadFile {
   id            String   @id @default(cuid())
   name          String
+  nameEn        String   @default("")
   description   String?
+  descriptionEn String?
   fileUrl       String
   fileType      String   // PDF, DOCX, ZIP, IMAGE, VIDEO
   fileSize      Int      @default(0)
@@ -134,7 +144,9 @@ model UploadFile {
 model Banner {
   id          String   @id @default(cuid())
   title       String
-  description String?
+  titleEn     String   @default("")
+  description   String?
+  descriptionEn String?
   imageUrl    String
   linkUrl     String?
   isActive    Boolean  @default(true)
@@ -149,9 +161,12 @@ model Banner {
 model News {
   id          String    @id @default(cuid())
   title       String
+  titleEn     String    @default("")
   slug        String    @unique
   summary     String?
+  summaryEn   String?
   content     String    @default("")
+  contentEn   String    @default("")
   thumbnail   String?
   categoryId  String?
   category    Category? @relation(fields: [categoryId], references: [id])
@@ -171,10 +186,13 @@ model News {
 model Contact {
   id             String   @id @default(cuid())
   companyName    String   @default("")
+  companyNameEn  String   @default("")
   address        String   @default("")
+  addressEn      String   @default("")
   phone          String   @default("")
   email          String   @default("")
   workingHours   String?
+  workingHoursEn String?
   mapCoordinates String?
   qrCodeUrl      String?
   createdAt      DateTime @default(now())

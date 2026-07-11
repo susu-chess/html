@@ -1,23 +1,30 @@
 "use client"
 
-import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import {
-  X, Download, FileText, ImageIcon, Film, Archive,
-  ExternalLink, Eye,
-} from "lucide-react"
-import { formatFileSize } from "@/lib/utils"
+import { cn, formatFileSize } from "@/lib/utils"
+import { Download, ExternalLink, FileText, ImageIcon, Film, Archive, X } from "lucide-react"
 
-type FileItem = {
-  id: string
+type PreviewFile = {
+  id?: string
   name: string
   description?: string
   fileUrl: string
   fileType: string
   fileSize: number
   downloadCount: number
+  createdAt?: string
+  product?: { id: string; name: string; slug: string }
+  category?: { name: string; slug: string }
+}
+
+const typeIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  PDF: FileText,
+  DOCX: FileText,
+  ZIP: Archive,
+  IMAGE: ImageIcon,
+  VIDEO: Film,
 }
 
 export function FilePreviewModal({
@@ -25,15 +32,18 @@ export function FilePreviewModal({
   open,
   onClose,
 }: {
-  file: FileItem | null
+  file: PreviewFile | null
   open: boolean
   onClose: () => void
 }) {
+  const t = useTranslations("downloads")
   if (!file) return null
 
-  const isImage = file.fileType === "IMAGE" || file.fileUrl.match(/\.(jpg|jpeg|png|webp|gif|svg)$/i)
-  const isVideo = file.fileType === "VIDEO" || file.fileUrl.match(/\.(mp4|webm|mov)$/i)
-  const isPdf = file.fileType === "PDF" || file.fileUrl.endsWith(".pdf")
+  const Icon = typeIcons[file.fileType] || FileText
+  const isImage = file.fileType === "IMAGE" ||
+    file.fileUrl.match(/\.(jpg|jpeg|png|webp|gif|svg)/i)
+  const isVideo = file.fileType === "VIDEO" ||
+    file.fileUrl.match(/\.(mp4|webm|mov)/i)
 
   return (
     <AnimatePresence>
@@ -42,89 +52,66 @@ export function FilePreviewModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-hidden shadow-2xl"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-5 border-b">
-              <div className="flex items-center gap-3 min-w-0">
-                <FileTypeIcon type={file.fileType} />
-                <div className="min-w-0">
-                  <h3 className="font-semibold text-gray-900 truncate">{file.name}</h3>
-                  <p className="text-xs text-gray-500">
-                    {file.fileType} · {formatFileSize(file.fileSize)} · 下载 {file.downloadCount} 次
-                  </p>
-                </div>
-              </div>
+            <div className="flex items-center justify-between p-4 border-b">
+              <h3 className="font-semibold text-lg truncate">{file.name}</h3>
               <button
                 onClick={onClose}
                 className="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Content */}
-            <div className="overflow-y-auto" style={{ maxHeight: "calc(85vh - 130px)" }}>
+            <div className="p-4">
               {isImage ? (
-                <div className="flex items-center justify-center bg-gray-50 p-4">
-                  <img
-                    src={file.fileUrl}
-                    alt={file.name}
-                    className="max-h-[60vh] object-contain rounded-lg"
-                  />
+                <div className="aspect-video bg-gray-100 rounded-xl overflow-hidden mb-4">
+                  <img src={file.fileUrl} alt={file.name} className="w-full h-full object-contain" />
                 </div>
               ) : isVideo ? (
-                <div className="bg-black">
-                  <video
-                    src={file.fileUrl}
-                    controls
-                    className="w-full max-h-[60vh]"
-                    poster=""
-                  >
-                    您的浏览器不支持视频播放
+                <div className="aspect-video bg-black rounded-xl overflow-hidden mb-4">
+                  <video controls className="w-full h-full">
+                    <source src={file.fileUrl} />
+                    {t("videoUnsupported")}
                   </video>
                 </div>
-              ) : isPdf ? (
-                <div className="h-[60vh]">
-                  <iframe
-                    src={file.fileUrl}
-                    className="w-full h-full"
-                    title={file.name}
-                  />
-                </div>
               ) : (
-                <div className="flex flex-col items-center justify-center py-16 text-gray-400 bg-gray-50">
-                  <FileTypeIcon type={file.fileType} className="w-16 h-16 mb-4" />
-                  <p className="text-lg font-medium text-gray-700">{file.name}</p>
-                  <p className="text-sm mt-1">此文件类型不支持预览</p>
+                <div className="flex flex-col items-center justify-center py-12 bg-gray-50 rounded-xl mb-4">
+                  <Icon className="w-16 h-16 text-gray-300 mb-4" />
+                  <p className="text-gray-500">{t("unsupported")}</p>
                 </div>
               )}
-            </div>
 
-            {/* Footer */}
-            <div className="flex items-center justify-between p-4 border-t bg-gray-50">
-              {file.description && (
-                <p className="text-sm text-gray-500 truncate max-w-md">{file.description}</p>
-              )}
-              <div className="flex gap-2 ml-auto">
+              <div className="flex items-center gap-3 text-sm text-gray-500 mb-4">
+                <span>{file.fileType}</span>
+                <span>·</span>
+                <span>{formatFileSize(file.fileSize)}</span>
+                <span>·</span>
+                <span>{t("downloadTimes", { count: file.downloadCount })}</span>
+              </div>
+
+              <div className="flex gap-3">
                 {isImage && (
                   <a href={file.fileUrl} target="_blank" rel="noopener noreferrer">
-                    <Button variant="outline" size="sm">
-                      <ExternalLink className="w-4 h-4 mr-1" />新窗口打开
+                    <Button variant="outline">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      {t("newWindow")}
                     </Button>
                   </a>
                 )}
                 <a href={file.fileUrl} download>
-                  <Button size="sm">
-                    <Download className="w-4 h-4 mr-1.5" />下载文件
+                  <Button>
+                    <Download className="w-4 h-4 mr-2" />
+                    {t("downloadFile")}
                   </Button>
                 </a>
               </div>
@@ -133,21 +120,5 @@ export function FilePreviewModal({
         </motion.div>
       )}
     </AnimatePresence>
-  )
-}
-
-function FileTypeIcon({ type, className }: { type: string; className?: string }) {
-  const config: Record<string, { icon: React.ComponentType<{ className?: string }>; color: string; bg: string }> = {
-    PDF: { icon: FileText, color: "text-red-500", bg: "bg-red-50" },
-    DOCX: { icon: FileText, color: "text-blue-500", bg: "bg-blue-50" },
-    ZIP: { icon: Archive, color: "text-amber-500", bg: "bg-amber-50" },
-    IMAGE: { icon: ImageIcon, color: "text-pink-500", bg: "bg-pink-50" },
-    VIDEO: { icon: Film, color: "text-purple-500", bg: "bg-purple-50" },
-  }
-  const { icon: Icon, color, bg } = config[type] || config.PDF
-  return (
-    <div className={`${bg} rounded-xl flex items-center justify-center ${className || "w-12 h-12"}`}>
-      <Icon className={`${color} ${className ? "w-6 h-6" : "w-6 h-6"}`} />
-    </div>
   )
 }

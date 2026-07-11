@@ -1,115 +1,142 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { Label } from "@/components/ui/label"
+import { motion, AnimatePresence } from "framer-motion"
+import { Send, CheckCircle2, Loader2 } from "lucide-react"
 import { toast } from "sonner"
-import { Send, CheckCircle } from "lucide-react"
 
 export function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", content: "" })
-  const [submitting, setSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
+  const t = useTranslations("contact.form")
+  const [loading, setLoading] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    content: "",
+  })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.name || !form.email || !form.content) {
-      toast.error("请填写必填字段")
+      toast.error(t("required"))
       return
     }
-    setSubmitting(true)
+    setLoading(true)
     try {
       const res = await fetch("/api/public/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       })
-      const json = await res.json()
-      if (json.success) {
-        setSubmitted(true)
-        toast.success(json.message || "留言提交成功！")
+      const data = await res.json()
+      if (data.success) {
+        setSent(true)
+        toast.success(data.message || t("success"))
+        setForm({ name: "", email: "", phone: "", company: "", content: "" })
       } else {
-        toast.error(json.message || "提交失败")
+        toast.error(data.message || t("error"))
       }
     } catch {
-      toast.error("网络错误，请重试")
+      toast.error(t("networkError"))
     } finally {
-      setSubmitting(false)
+      setLoading(false)
     }
   }
 
-  if (submitted) {
-    return (
-      <div className="text-center py-12">
-        <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-        <h3 className="text-xl font-semibold mb-2">留言已提交</h3>
-        <p className="text-gray-500">感谢您的留言，我们会尽快与您联系！</p>
-      </div>
-    )
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label className="text-sm font-medium mb-1 block">
-            姓名 <span className="text-red-500">*</span>
-          </label>
-          <Input
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="请输入您的姓名"
-            required
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-1 block">
-            邮箱 <span className="text-red-500">*</span>
-          </label>
-          <Input
-            type="email"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="请输入您的邮箱"
-            required
-          />
-        </div>
-      </div>
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label className="text-sm font-medium mb-1 block">电话</label>
-          <Input
-            value={form.phone}
-            onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="请输入您的电话"
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-1 block">公司</label>
-          <Input
-            value={form.company}
-            onChange={(e) => setForm({ ...form, company: e.target.value })}
-            placeholder="请输入您的公司名称"
-          />
-        </div>
-      </div>
-      <div>
-        <label className="text-sm font-medium mb-1 block">
-          留言内容 <span className="text-red-500">*</span>
-        </label>
-        <Textarea
-          value={form.content}
-          onChange={(e) => setForm({ ...form, content: e.target.value })}
-          placeholder="请输入您的留言内容..."
-          rows={5}
-          required
-        />
-      </div>
-      <Button type="submit" className="w-full sm:w-auto" disabled={submitting}>
-        <Send className="w-4 h-4 mr-2" />
-        {submitting ? "提交中..." : "提交留言"}
-      </Button>
-    </form>
+    <AnimatePresence mode="wait">
+      {sent ? (
+        <motion.div
+          key="success"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="text-center py-12"
+        >
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CheckCircle2 className="w-8 h-8 text-green-600" />
+          </div>
+          <h3 className="text-xl font-semibold mb-2">{t("success")}</h3>
+          <p className="text-gray-500">{t("successMessage")}</p>
+        </motion.div>
+      ) : (
+        <motion.form
+          key="form"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          onSubmit={handleSubmit}
+          className="space-y-4"
+        >
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <Label>{t("name")} *</Label>
+              <Input
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder={t("namePlaceholder")}
+                required
+              />
+            </div>
+            <div>
+              <Label>{t("email")} *</Label>
+              <Input
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder={t("emailPlaceholder")}
+                required
+              />
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <Label>{t("phone")}</Label>
+              <Input
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder={t("phonePlaceholder")}
+              />
+            </div>
+            <div>
+              <Label>{t("company")}</Label>
+              <Input
+                value={form.company}
+                onChange={(e) => setForm({ ...form, company: e.target.value })}
+                placeholder={t("companyPlaceholder")}
+              />
+            </div>
+          </div>
+          <div>
+            <Label>{t("content")} *</Label>
+            <Textarea
+              value={form.content}
+              onChange={(e) => setForm({ ...form, content: e.target.value })}
+              placeholder={t("contentPlaceholder")}
+              rows={5}
+              required
+            />
+          </div>
+          <Button type="submit" disabled={loading} className="w-full sm:w-auto">
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                {t("submitting")}
+              </>
+            ) : (
+              <>
+                <Send className="w-4 h-4 mr-2" />
+                {t("submit")}
+              </>
+            )}
+          </Button>
+        </motion.form>
+      )}
+    </AnimatePresence>
   )
 }

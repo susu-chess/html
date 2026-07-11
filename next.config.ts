@@ -1,4 +1,7 @@
 import type { NextConfig } from "next"
+import createNextIntlPlugin from "next-intl/plugin"
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts")
 
 const nextConfig: NextConfig = {
   images: {
@@ -9,11 +12,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Enable React strict mode in development
   reactStrictMode: true,
-  // Experimental features
   experimental: {
-    // Optimize package imports
     optimizePackageImports: [
       "framer-motion",
       "@radix-ui/react-dialog",
@@ -22,9 +22,7 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-tabs",
     ],
   },
-  // Compression
   compress: true,
-  // Headers for security
   async headers() {
     return [
       {
@@ -48,4 +46,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default withNextIntl(nextConfig)

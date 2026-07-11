@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -15,6 +16,7 @@ type Banner = {
 }
 
 export function HeroBanner() {
+  const t = useTranslations("home")
   const [banners, setBanners] = useState<Banner[]>([])
   const [current, setCurrent] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -37,7 +39,6 @@ export function HeroBanner() {
     return () => clearInterval(timer)
   }, [banners.length])
 
-  // Fallback when no banners
   if (!loading && banners.length === 0) {
     return (
       <section className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white overflow-hidden">
@@ -48,23 +49,21 @@ export function HeroBanner() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
-              智能科技
-              <br />
-              让生活更简单
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 whitespace-pre-line">
+              {t("heroFallbackTitle")}
             </h1>
             <p className="text-lg md:text-xl text-blue-100 mb-8 leading-relaxed">
-              专注智能擦窗机与除草机研发，用科技解放双手，为您打造智能、便捷的现代家居生活体验。
+              {t("heroFallbackDesc")}
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/products">
                 <Button size="lg" variant="secondary" className="text-blue-700 font-semibold">
-                  探索产品 <ArrowRight className="w-4 h-4 ml-2" />
+                  {t("exploreProducts")} <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
               <Link href="/contact">
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                  联系我们
+                  {t("contactUs")}
                 </Button>
               </Link>
             </div>
@@ -92,7 +91,7 @@ export function HeroBanner() {
             className="max-w-3xl"
           >
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
-              {banners[current]?.title || "智能科技 · 让生活更简单"}
+              {banners[current]?.title || t("heroFallbackTitle")}
             </h1>
             {banners[current]?.description && (
               <p className="text-lg md:text-xl text-blue-100 mb-8 leading-relaxed">
@@ -103,20 +102,19 @@ export function HeroBanner() {
               {banners[current]?.linkUrl && (
                 <Link href={banners[current].linkUrl!}>
                   <Button size="lg" variant="secondary" className="text-blue-700 font-semibold">
-                    了解更多 <ArrowRight className="w-4 h-4 ml-2" />
+                    {t("learnMore")} <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
               )}
               <Link href="/products">
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                  探索产品
+                  {t("exploreProducts")}
                 </Button>
               </Link>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Dots */}
         {banners.length > 1 && (
           <div className="flex gap-2 mt-8">
             {banners.map((_, i) => (
@@ -129,7 +127,6 @@ export function HeroBanner() {
           </div>
         )}
 
-        {/* Arrows */}
         {banners.length > 1 && (
           <>
             <button

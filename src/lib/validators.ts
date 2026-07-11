@@ -47,17 +47,23 @@ export const updateAdminSchema = z.object({
 // ========== Product ==========
 export const productSchema = z.object({
   name: z.string().min(1, "请输入产品名称"),
+  nameEn: z.string().optional(),
   slug: z.string().min(1, "请输入产品标识"),
   description: z.string().optional(),
+  descriptionEn: z.string().optional(),
   content: z.string().optional(),
+  contentEn: z.string().optional(),
   type: z.enum(["WINDOW_CLEANER", "LAWN_MOWER"]),
   categoryId: z.string().min(1, "请选择分类"),
   model: z.string().optional(),
   brand: z.string().optional(),
   price: z.number().min(0).optional(),
   specs: z.string().optional(),
+  specsEn: z.string().optional(),
   features: z.string().optional(),
+  featuresEn: z.string().optional(),
   scenarios: z.string().optional(),
+  scenariosEn: z.string().optional(),
   videoUrl: z.string().url("请输入有效的URL").optional().or(z.literal("")),
   thumbnail: z.string().optional(),
   images: z.string().optional(),
@@ -70,9 +76,12 @@ export const productSchema = z.object({
 // ========== News ==========
 export const newsSchema = z.object({
   title: z.string().min(1, "请输入新闻标题"),
+  titleEn: z.string().optional(),
   slug: z.string().min(1, "请输入新闻标识"),
   summary: z.string().optional(),
+  summaryEn: z.string().optional(),
   content: z.string().optional(),
+  contentEn: z.string().optional(),
   thumbnail: z.string().optional(),
   categoryId: z.string().optional(),
   status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).optional(),
@@ -83,7 +92,9 @@ export const newsSchema = z.object({
 // ========== Banner ==========
 export const bannerSchema = z.object({
   title: z.string().min(1, "请输入标题"),
+  titleEn: z.string().optional(),
   description: z.string().optional(),
+  descriptionEn: z.string().optional(),
   imageUrl: z.string().min(1, "请上传图片"),
   linkUrl: z.string().optional(),
   position: z.enum(["HOME", "PRODUCTS", "DOWNLOADS", "NEWS"]).optional(),
@@ -94,7 +105,9 @@ export const bannerSchema = z.object({
 // ========== Download ==========
 export const downloadFileSchema = z.object({
   name: z.string().min(1, "请输入文件名"),
+  nameEn: z.string().optional(),
   description: z.string().optional(),
+  descriptionEn: z.string().optional(),
   fileUrl: z.string().min(1, "请上传文件"),
   fileType: z.enum(["PDF", "DOCX", "ZIP", "IMAGE", "VIDEO"]),
   fileSize: z.number().int().optional(),
@@ -107,8 +120,10 @@ export const downloadFileSchema = z.object({
 // ========== Category ==========
 export const categorySchema = z.object({
   name: z.string().min(1, "请输入分类名称"),
+  nameEn: z.string().optional(),
   slug: z.string().min(1, "请输入分类标识"),
   description: z.string().optional(),
+  descriptionEn: z.string().optional(),
   type: z.enum(["PRODUCT", "DOWNLOAD", "NEWS"]),
   parentId: z.string().optional(),
   sort: z.number().int().optional(),
@@ -118,10 +133,13 @@ export const categorySchema = z.object({
 // ========== Contact ==========
 export const contactSchema = z.object({
   companyName: z.string().optional(),
+  companyNameEn: z.string().optional(),
   address: z.string().optional(),
+  addressEn: z.string().optional(),
   phone: z.string().optional(),
   email: z.string().email("请输入有效的邮箱").optional().or(z.literal("")),
   workingHours: z.string().optional(),
+  workingHoursEn: z.string().optional(),
   mapCoordinates: z.string().optional(),
   qrCodeUrl: z.string().optional(),
 })

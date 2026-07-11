@@ -1,43 +1,36 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { verifyToken, extractToken } from '@/lib/auth'
+import createMiddleware from 'next-intl/middleware'
+import { verifyToken } from '@/lib/auth'
+import { routing } from '@/i18n/routing'
 
-// Routes that don't require authentication
-const publicPaths = [
-  '/',
-  '/products',
-  '/downloads',
-  '/news',
-  '/about',
-  '/contact',
-  '/search',
-  '/api/auth/login',
-  '/api/public',
-]
+const intlMiddleware = createMiddleware(routing)
 
-// Admin API routes that require authentication
-const adminApiPrefix = '/api/admin'
-
-// Admin pages that require authentication
-const adminPagePrefix = '/admin'
-
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl
-
-  // Skip static files and public assets
-  if (
+// Helper: check if pathname is a static asset
+function isStaticAsset(pathname: string): boolean {
+  return (
     pathname.startsWith('/_next') ||
-    pathname.startsWith('/static') ||
     pathname.startsWith('/uploads') ||
     pathname.startsWith('/favicon') ||
-    pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico|css|js)$/)
-  ) {
-    return NextResponse.next()
-  }
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml' ||
+    /\.(svg|png|jpg|jpeg|gif|webp|ico|css|js)$/.test(pathname)
+  )
+}
 
-  // Check if it's an admin API route (skip auth endpoints)
+// Helper: extract Bearer token from Authorization header
+function extractToken(authHeader: string | null): string | null {
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null
+  return authHeader.substring(7)
+}
+
+// Admin auth guard — returns a Response if auth fails, null if OK
+function adminGuard(request: NextRequest): NextResponse | null {
+  const { pathname } = request.nextUrl
+
+  // Admin API auth (JWT Bearer token) — skip auth endpoints themselves
   if (
-    pathname.startsWith(adminApiPrefix) &&
+    pathname.startsWith('/api/admin') &&
     !pathname.startsWith('/api/admin/auth')
   ) {
     const token = extractToken(request.headers.get('authorization'))
@@ -47,7 +40,6 @@ export function proxy(request: NextRequest) {
         { status: 401 }
       )
     }
-
     const payload = verifyToken(token)
     if (!payload) {
       return NextResponse.json(
@@ -55,44 +47,55 @@ export function proxy(request: NextRequest) {
         { status: 401 }
       )
     }
-
-    // Add user info to headers for downstream use
+    // Forward user info to downstream handlers
     const requestHeaders = new Headers(request.headers)
     requestHeaders.set('x-user-id', payload.id)
     requestHeaders.set('x-user-role', payload.role)
     requestHeaders.set('x-user-permissions', JSON.stringify(payload.permissions))
-
-    return NextResponse.next({
-      request: { headers: requestHeaders },
-    })
+    return NextResponse.next({ request: { headers: requestHeaders } })
   }
 
-  // Check if it's an admin page
-  if (pathname.startsWith(adminPagePrefix) && pathname !== '/admin/login') {
+  // Admin page auth (cookie-based)
+  if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
     const token = request.cookies.get('admin_token')?.value
     if (!token) {
       return NextResponse.redirect(new URL('/admin/login', request.url))
     }
-
     const payload = verifyToken(token)
     if (!payload) {
       const response = NextResponse.redirect(new URL('/admin/login', request.url))
       response.cookies.delete('admin_token')
       return response
     }
+    return NextResponse.next()
   }
 
-  return NextResponse.next()
+  return null // No admin path, pass through
+}
+
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  // 1. Skip static assets
+  if (isStaticAsset(pathname)) {
+    return NextResponse.next()
+  }
+
+  // 2. Admin paths — handle auth directly, no locale prefix
+  const adminResponse = adminGuard(request)
+  if (adminResponse) return adminResponse
+
+  // If it's an admin path that we already passed auth for, just continue
+  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
+    return NextResponse.next()
+  }
+
+  // 3. Everything else (frontend) — delegate to next-intl locale routing
+  return intlMiddleware(request)
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
     '/((?!_next/static|_next/image|favicon.ico).*)',
   ],
 }

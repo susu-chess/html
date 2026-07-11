@@ -1,8 +1,9 @@
 "use client"
 
-import Link from "next/link"
 import { useState } from "react"
 import { Menu, Search, X } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -15,20 +16,22 @@ import {
 } from "@/components/ui/navigation-menu"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
-
-const navItems = [
-  { label: "首页", href: "/" },
-  { label: "智能擦窗机", href: "/products?type=WINDOW_CLEANER" },
-  { label: "除草机", href: "/products?type=LAWN_MOWER" },
-  { label: "下载中心", href: "/downloads" },
-  { label: "新闻资讯", href: "/news" },
-  { label: "关于我们", href: "/about" },
-  { label: "联系我们", href: "/contact" },
-]
+import { LocaleSwitcher } from "@/components/frontend/LocaleSwitcher"
 
 export default function Header() {
+  const t = useTranslations("nav")
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
+
+  const navItems = [
+    { label: t("home"), href: "/" },
+    { label: t("windowCleaner"), href: "/products?type=WINDOW_CLEANER" },
+    { label: t("lawnMower"), href: "/products?type=LAWN_MOWER" },
+    { label: t("downloads"), href: "/downloads" },
+    { label: t("news"), href: "/news" },
+    { label: t("about"), href: "/about" },
+    { label: t("contact"), href: "/contact" },
+  ]
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -42,10 +45,11 @@ export default function Header() {
       {/* Top bar */}
       <div className="hidden lg:block bg-gray-50 border-b">
         <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between text-sm text-gray-500">
-          <span>欢迎来到智能产品官网 - 智能擦窗机 | 除草机</span>
+          <span>{t("welcome")}</span>
           <div className="flex items-center gap-4">
+            <LocaleSwitcher />
             <Link href="/admin/login" className="hover:text-blue-600 transition-colors">
-              后台登录
+              {t("adminLogin")}
             </Link>
           </div>
         </div>
@@ -59,8 +63,8 @@ export default function Header() {
             S
           </div>
           <div className="hidden sm:block">
-            <div className="text-lg font-bold text-gray-900 leading-tight">智能产品官网</div>
-            <div className="text-xs text-gray-500 leading-tight">Smart Products</div>
+            <div className="text-lg font-bold text-gray-900 leading-tight">Smart Products</div>
+            <div className="text-xs text-gray-500 leading-tight">智能产品官网</div>
           </div>
         </Link>
 
@@ -68,7 +72,7 @@ export default function Header() {
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
             {navItems.map((item) =>
-              item.label === "智能擦窗机" || item.label === "除草机" ? (
+              item.label === t("windowCleaner") || item.label === t("lawnMower") ? (
                 <NavigationMenuItem key={item.href}>
                   <NavigationMenuTrigger className="h-10 text-sm font-medium">
                     {item.label}
@@ -82,9 +86,9 @@ export default function Header() {
                         >
                           <div className="mb-2 text-lg font-medium">{item.label}</div>
                           <p className="text-sm leading-tight text-muted-foreground">
-                            {item.label === "智能擦窗机"
-                              ? "全自动智能清洁，让窗户始终明亮如新"
-                              : "高效除草，轻松打理您的花园草坪"}
+                            {item.label === t("windowCleaner")
+                              ? t("windowCleanerDesc")
+                              : t("lawnMowerDesc")}
                           </p>
                         </Link>
                       </li>
@@ -93,9 +97,9 @@ export default function Header() {
                           href={item.href}
                           className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                         >
-                          <div className="text-sm font-medium leading-none">全部产品</div>
+                          <div className="text-sm font-medium leading-none">{t("allProducts")}</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            浏览所有{item.label}系列产品
+                            {t("browseAll", { product: item.label })}
                           </p>
                         </Link>
                       </li>
@@ -104,9 +108,9 @@ export default function Header() {
                           href={`${item.href}&sortBy=viewCount`}
                           className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                         >
-                          <div className="text-sm font-medium leading-none">热门产品</div>
+                          <div className="text-sm font-medium leading-none">{t("hotProducts")}</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            查看最受欢迎的产品
+                            {t("viewMostPopular")}
                           </p>
                         </Link>
                       </li>
@@ -131,11 +135,14 @@ export default function Header() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
+          <div className="lg:hidden mr-1">
+            <LocaleSwitcher />
+          </div>
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setSearchOpen(!searchOpen)}
-            aria-label="搜索"
+            aria-label={t("search")}
           >
             <Search className="w-5 h-5" />
           </Button>
@@ -161,7 +168,7 @@ export default function Header() {
                   href="/admin/login"
                   className="flex items-center h-10 px-3 rounded-md text-sm font-medium hover:bg-gray-100 transition-colors"
                 >
-                  后台登录
+                  {t("adminLogin")}
                 </Link>
               </nav>
             </SheetContent>
@@ -176,13 +183,13 @@ export default function Header() {
             <form onSubmit={handleSearch} className="flex gap-2">
               <Input
                 type="search"
-                placeholder="搜索产品、新闻、下载..."
+                placeholder={t("searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="flex-1"
                 autoFocus
               />
-              <Button type="submit">搜索</Button>
+              <Button type="submit">{t("search")}</Button>
               <Button
                 type="button"
                 variant="ghost"
