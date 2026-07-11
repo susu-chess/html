@@ -19,7 +19,7 @@ export default function NewNewsPage() {
   const router = useRouter()
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
-    title: "", slug: "", summary: "", content: "", thumbnail: "",
+    title: "", titleEn: "", slug: "", summary: "", summaryEn: "", content: "", contentEn: "", thumbnail: "",
     categoryId: "", status: "DRAFT", isTop: false, publishedAt: new Date().toISOString().split("T")[0],
   })
 
@@ -59,17 +59,31 @@ export default function NewNewsPage() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label>新闻标题 *</Label>
+                <Label>新闻标题 (中文) *</Label>
                 <Input value={form.title} onChange={(e) => { updateField("title", e.target.value); updateField("slug", slugify(e.target.value)) }} placeholder="请输入标题" />
               </div>
+              <div>
+                <Label>News Title (English)</Label>
+                <Input value={form.titleEn} onChange={(e) => updateField("titleEn", e.target.value)} placeholder="Enter English title" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label>URL 标识 *</Label>
                 <Input value={form.slug} onChange={(e) => updateField("slug", e.target.value)} placeholder="news-slug" />
               </div>
+              <div>
+                <Label>分类 ID</Label>
+                <Input value={form.categoryId} onChange={(e) => updateField("categoryId", e.target.value)} placeholder="分类ID" />
+              </div>
             </div>
             <div>
-              <Label>摘要</Label>
+              <Label>摘要 (中文)</Label>
               <Textarea value={form.summary} onChange={(e) => updateField("summary", e.target.value)} placeholder="简要描述..." rows={2} />
+            </div>
+            <div>
+              <Label>Summary (English)</Label>
+              <Textarea value={form.summaryEn} onChange={(e) => updateField("summaryEn", e.target.value)} placeholder="English summary..." rows={2} />
             </div>
             <div>
               <Label>封面图片</Label>
@@ -79,9 +93,12 @@ export default function NewNewsPage() {
         </Card>
 
         <Card>
-          <CardHeader><CardTitle>正文内容</CardTitle></CardHeader>
-          <CardContent>
-            <RichEditor value={form.content} onChange={(v) => updateField("content", v)} />
+          <CardHeader><CardTitle>正文内容 / Content</CardTitle></CardHeader>
+          <CardContent className="space-y-6">
+            <div><Label className="mb-2 block">中文内容</Label>
+            <RichEditor value={form.content} onChange={(v) => updateField("content", v)} /></div>
+            <div><Label className="mb-2 block">English Content</Label>
+            <RichEditor value={form.contentEn} onChange={(v) => updateField("contentEn", v)} /></div>
           </CardContent>
         </Card>
 

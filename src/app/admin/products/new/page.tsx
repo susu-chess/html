@@ -20,9 +20,12 @@ export default function NewProductPage() {
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
     name: "",
+    nameEn: "",
     slug: "",
     description: "",
+    descriptionEn: "",
     content: "",
+    contentEn: "",
     type: "WINDOW_CLEANER" as string,
     categoryId: "",
     model: "",
@@ -101,12 +104,26 @@ export default function NewProductPage() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label>产品名称 *</Label>
+                <Label>产品名称 (中文) *</Label>
                 <Input value={form.name} onChange={(e) => { updateField("name", e.target.value); updateField("slug", slugify(e.target.value)) }} placeholder="请输入产品名称" />
               </div>
               <div>
-                <Label>URL 标识 *</Label>
-                <Input value={form.slug} onChange={(e) => updateField("slug", e.target.value)} placeholder="product-slug" />
+                <Label>Product Name (English)</Label>
+                <Input value={form.nameEn} onChange={(e) => updateField("nameEn", e.target.value)} placeholder="Enter English name" />
+              </div>
+              <div className="col-span-2 grid grid-cols-2 gap-4">
+                <div>
+                  <Label>URL 标识 *</Label>
+                  <Input value={form.slug} onChange={(e) => updateField("slug", e.target.value)} placeholder="product-slug" />
+                </div>
+                <div>
+                  <Label>简要描述 (中文)</Label>
+                  <Textarea value={form.description} onChange={(e) => updateField("description", e.target.value)} placeholder="产品简要描述..." rows={2} />
+                </div>
+              </div>
+              <div>
+                <Label>Brief Description (English)</Label>
+                <Textarea value={form.descriptionEn} onChange={(e) => updateField("descriptionEn", e.target.value)} placeholder="English description..." rows={2} />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-4">
@@ -140,10 +157,6 @@ export default function NewProductPage() {
                 <Input value={form.categoryId} onChange={(e) => updateField("categoryId", e.target.value)} placeholder="分类ID" />
               </div>
             </div>
-            <div>
-              <Label>简要描述</Label>
-              <Textarea value={form.description} onChange={(e) => updateField("description", e.target.value)} placeholder="产品简要描述..." rows={2} />
-            </div>
           </CardContent>
         </Card>
 
@@ -164,9 +177,16 @@ export default function NewProductPage() {
 
         {/* Content */}
         <Card>
-          <CardHeader><CardTitle>产品详情</CardTitle></CardHeader>
-          <CardContent>
-            <RichEditor value={form.content} onChange={(v) => updateField("content", v)} />
+          <CardHeader><CardTitle>产品详情 / Product Details</CardTitle></CardHeader>
+          <CardContent className="space-y-6">
+            <div>
+              <Label className="mb-2 block">中文内容</Label>
+              <RichEditor value={form.content} onChange={(v) => updateField("content", v)} />
+            </div>
+            <div>
+              <Label className="mb-2 block">English Content</Label>
+              <RichEditor value={form.contentEn} onChange={(v) => updateField("contentEn", v)} />
+            </div>
           </CardContent>
         </Card>
 

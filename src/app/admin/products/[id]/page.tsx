@@ -20,7 +20,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
-    name: "", slug: "", description: "", content: "", type: "WINDOW_CLEANER", categoryId: "",
+    name: "", nameEn: "", slug: "", description: "", descriptionEn: "", content: "", contentEn: "", type: "WINDOW_CLEANER", categoryId: "",
     model: "", brand: "", price: "", specs: "[]", features: "[]", scenarios: "[]",
     videoUrl: "", thumbnail: "", images: "[]", isActive: true, isRecommended: false, isHot: false, sort: "0",
   })
@@ -34,7 +34,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
         if (json.success) {
           const d = json.data
           setForm({
-            name: d.name || "", slug: d.slug || "", description: d.description || "", content: d.content || "",
+            name: d.name || "", nameEn: d.nameEn || "", slug: d.slug || "", description: d.description || "", descriptionEn: d.descriptionEn || "", content: d.content || "", contentEn: d.contentEn || "",
             type: d.type || "WINDOW_CLEANER", categoryId: d.categoryId || "",
             model: d.model || "", brand: d.brand || "", price: d.price?.toString() || "",
             specs: d.specs || "[]", features: d.features || "[]", scenarios: d.scenarios || "[]",
@@ -84,7 +84,10 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
           <CardHeader><CardTitle>基本信息</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div><Label>产品名称 *</Label><Input value={form.name} onChange={(e) => updateField("name", e.target.value)} /></div>
+              <div><Label>产品名称 (中文) *</Label><Input value={form.name} onChange={(e) => updateField("name", e.target.value)} /></div>
+              <div><Label>Product Name (English)</Label><Input value={form.nameEn} onChange={(e) => updateField("nameEn", e.target.value)} /></div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
               <div><Label>URL 标识</Label><Input value={form.slug} onChange={(e) => updateField("slug", e.target.value)} /></div>
             </div>
             <div className="grid grid-cols-3 gap-4">
@@ -102,7 +105,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
               <div><Label>排序</Label><Input type="number" value={form.sort} onChange={(e) => updateField("sort", e.target.value)} /></div>
               <div><Label>分类 ID</Label><Input value={form.categoryId} onChange={(e) => updateField("categoryId", e.target.value)} /></div>
             </div>
-            <div><Label>简要描述</Label><Textarea value={form.description} onChange={(e) => updateField("description", e.target.value)} rows={2} /></div>
+            <div><Label>简要描述 (中文)</Label><Textarea value={form.description} onChange={(e) => updateField("description", e.target.value)} rows={2} /></div>
           </CardContent>
         </Card>
 
@@ -115,8 +118,8 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
         </Card>
 
         <Card>
-          <CardHeader><CardTitle>产品详情</CardTitle></CardHeader>
-          <CardContent><RichEditor value={form.content} onChange={(v) => updateField("content", v)} /></CardContent>
+          <CardHeader><CardTitle>产品详情 / Product Details</CardTitle></CardHeader>
+          <CardContent className="space-y-6"><div><Label className="mb-2 block">中文内容</Label><RichEditor value={form.content} onChange={(v) => updateField("content", v)} /></div><div><Label className="mb-2 block">English Content</Label><RichEditor value={form.contentEn} onChange={(v) => updateField("contentEn", v)} /></div></CardContent>
         </Card>
 
         <Card>
